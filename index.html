@@ -324,10 +324,10 @@ ol.steps>li::before{content:counter(s);width:26px;height:26px;border-radius:50%;
           <td class="c3"><ul><li><span class="if">Named</span><span>Refund mentioned, any age</span></li><li><span class="if">Unclear</span><span>Refund all</span></li><li><span class="if">Offers</span><span>None, no approval</span></li></ul></td></tr>
         <tr><td><span class="chip ty">CA</span> <span class="chip ty">GG</span><span class="sub">California · Gift-Giver (MA)</span></td>
           <td class="c1"><ul><li><span class="if">First</span><span>SRO once</span></li><li><span class="if">Refund</span><span>Mentioned, in full, any age</span></li><li><span class="if">Unclear</span><span>Ask which charges</span></li><li><span class="if">GG cancel only</span><span>Cancel now, no SRO</span></li></ul></td>
-          <td class="c2"><ul><li><span class="if">Refund</span><span>Mentioned, any age</span></li><li><span class="if">Unclear</span><span>All CZ</span></li><li><span class="if">Offers</span><span>None</span></li></ul></td>
+          <td class="c2"><ul><li><span class="if">Offers</span><span>None</span></li><li><span class="if">Cancel only</span><span>Cancel, no refund</span></li><li><span class="if">Refund</span><span>Mentioned, any age</span></li><li><span class="if">Unclear</span><span>All CZ</span></li></ul></td>
           <td class="c3"><ul><li><span class="if">Refund</span><span>All charges, any age</span></li><li><span class="if">Offers</span><span>None, no approval</span></li></ul></td></tr>
         <tr><td><span class="chip ty">OTP</span><span class="sub">One-time purchase</span></td>
-          <td class="c1"><ul><li><span class="if">Inquiry / cancel</span><span>Same as STD L1</span></li><li><span class="if">Cancel + refund</span><span>Treat as L2</span></li></ul></td>
+          <td class="c1"><span class="same">Same as STD L1</span></td>
           <td class="c2"><span class="same">Same as STD L2</span></td>
           <td class="c3"><span class="same">Same as STD L3</span></td></tr>
         <tr><td><span class="chip ty">RNA</span><span class="sub">Retention not appropriate: canceled/returned order, product issue, medical, pregnancy loss, bereavement</span></td>
@@ -335,8 +335,8 @@ ol.steps>li::before{content:counter(s);width:26px;height:26px;border-radius:50%;
           <td class="c2"><span class="same">Same as RNA L1</span></td>
           <td class="c3"><span class="same">Same as STD L3</span></td></tr>
         <tr><td><span class="chip ty">DSC</span><span class="sub">Already discounted</span></td>
-          <td class="c1"><ul><li><span class="if">Offers</span><span>No SRO</span></li><li><span class="if">Cancel</span><span>If asked</span></li><li><span class="if">Refund</span><span>Not eligible (accepted the discount)</span></li></ul></td>
-          <td class="c2"><ul><li><span class="if">Escalates</span><span>Ask approval</span></li></ul></td>
+          <td class="c1"><ul><li><span class="if">Offers</span><span>No SRO</span></li><li><span class="if">Cancel</span><span>If asked</span></li><li><span class="if">Refund</span><span>Refused (accepted the discount)</span></li></ul></td>
+          <td class="c2"><ul><li><span class="if">Offer</span><span>50% of previous month</span></li><li><span class="if">Approval</span><span>Not needed</span></li></ul></td>
           <td class="c3"><span class="same">Same as STD L3</span></td></tr>
       </tbody>
     </table></div>
@@ -380,8 +380,7 @@ ol.steps>li::before{content:counter(s);width:26px;height:26px;border-radius:50%;
         <ul>
           <li>L2 customer declines the RSO and stays calm</li>
           <li>SZ only: customer wants more than 65%. Mixed: customer wants more than the RSO</li>
-          <li>Already-discounted member (DSC) escalates</li>
-          <li>You still can't tell the level or which charges they mean after asking</li>
+                    <li>You still can't tell the level or which charges they mean after asking</li>
           <li>A bank's request doesn't match the account (tag Steve)</li>
         </ul>
         <p><b>No approval needed</b> for: any L3 refund, the SRO, the RSO, product or store credit, and CZ refunds that follow the path.</p>
@@ -389,7 +388,7 @@ ol.steps>li::before{content:counter(s);width:26px;height:26px;border-radius:50%;
       <details id="faq-otp-gg"><summary>One-time purchase (OTP) or Gift-Giver (GG)?</summary><div class="a">
         <ul>
           <li><span class="chip ty">GG</span> is <b>Mamafique only</b>: someone bought for another person (a daughter, a friend). Gift purchases happen mostly there, so GG follows the California path. A cancel-only request is canceled right away, with no SRO.</li>
-          <li><span class="chip ty">OTP</span> is <b>any brand</b>: placed one order and then got VIP charges. A gift-giver on another brand is OTP. Cancel + refund requests skip the SRO and follow L2.</li>
+          <li><span class="chip ty">OTP</span> is <b>any brand</b>: placed one order and then got VIP charges. A gift-giver on another brand is OTP. OTP follows the Standard path: SRO first.</li>
         </ul></div></details>
       <details id="faq-ca"><summary>Why does California get a lighter path?</summary><div class="a">
         <p>Most BBB complaints and bank disputes come from California customers. We keep the pitch to one SRO and refund what they mention, any age. At L2, no offers: refund what they mention (all CZ if unclear). At L3, refund all charges.</p></div></details>
@@ -400,10 +399,10 @@ ol.steps>li::before{content:counter(s);width:26px;height:26px;border-radius:50%;
       <details id="faq-confirm"><summary>When do I confirm a refund or cancellation to the customer?</summary><div class="a">
         <p>Right away. Every request submitted in #cs-vip-requests is treated as done. Tell them it's being processed and that refunds reach their account in 3–5 business days, depending on the bank. The processor handles requests within 24 hours (GR-4).</p></div></details>
       <details id="faq-dsc"><summary>An already-discounted member asks for a refund. Why no refund?</summary><div class="a">
-        <p>They accepted the discounted rate, so earlier charges aren't eligible. Cancel if they ask. If they escalate, ask approval.</p></div></details>
+        <p>They accepted the discounted rate, so the refund is refused. Cancel if they ask. If they escalate (L2), offer a 50% refund of the previous month's charge. No approval needed. L3 still gets the L3 path.</p></div></details>
       <details id="faq-sc"><summary>How does store credit work?</summary><div class="a">
         <p>It's a note, not a transaction. Store credit counts as a refund, so it's never processed in Reign. Note it in the order's #cs-vip-requests thread. When the customer asks for products, request the shipment there (VIP-SC).</p></div></details>
-      <details id="faq-dsp"><summary>A charge shows Chargeback / RDR / CDRN / Ethoca flags. What now?</summary><div class="a">
+      <details id="faq-dsp"><summary>A charge shows Chargeback / RDR / CDRN / Ethoca / NMI flags. What now?</summary><div class="a">
         <p>We never contest disputes: they cost fees and hurt our dispute ratio more than the refund does.</p>
         <ul><li>Flag shows <b>Refunded</b> → nothing to refund; the bank is handling it.</li><li>Flag but <b>not</b> showing Refunded → submit a refund request so the processor can refund it.</li></ul></div></details>
       <details id="faq-dsp-level"><summary>If I see dispute flags, is the customer automatically High-Risk (L3)?</summary><div class="a">
@@ -433,10 +432,10 @@ ol.steps>li::before{content:counter(s);width:26px;height:26px;border-radius:50%;
     GG:'Bought for someone else on Mamafique. Other brands → OTP.',
     OTP:'Placed one order, then got VIP charges. Any brand.',
     RNA:'Order canceled or returned, product issue, medical reason, pregnancy loss, bereavement or family emergency.',
-    DSC:'Already pays the 65%-off rate.'
+    DSC:'Already pays the 65%-off rate. Refund refused; L2 gets 50% of the previous month.'
   };
   let S = {level:'L1', type:'STD', req:'CR', ch:'CZ'};
-  try { const saved = JSON.parse(localStorage.getItem('vipPath6')||'null'); if(saved && saved.type) S = Object.assign(S, saved); } catch(e){}
+  try { const saved = JSON.parse(localStorage.getItem('vipPath7')||'null'); if(saved && saved.type) S = Object.assign(S, saved); } catch(e){}
 
   const chip = (t, c='') => `<span class="chip ${c}">${t}</span>`;
 
@@ -462,7 +461,6 @@ ol.steps>li::before{content:counter(s);width:26px;height:26px;border-radius:50%;
     const notes = []; const steps = []; let offer = false;
     let L = level;
     const cz = ch==='CZ'||ch==='MIX', sz = ch==='SZ'||ch==='MIX';
-    if(type==='OTP' && req==='CR' && L==='L1'){ L='L2'; notes.push(['n2','One-time purchaser asking to cancel and refund: handled as L2 (no SRO).']); }
 
     if(L==='L3'){
       notes.push(['n3','L3: no offers and no approval needed.']);
@@ -489,8 +487,11 @@ ol.steps>li::before{content:counter(s);width:26px;height:26px;border-radius:50%;
       if(L==='L2'){
         notes.push(['n2', nm+' at L2: no offers. Refund what they mention.']);
         steps.push(step('Acknowledge and explain the charge (VVR)', 'No discount pitch.'));
-        steps.push(step(ch==='UNC' ? 'Cancel and refund all CZ charges' : 'Cancel and refund every mentioned charge in full, any age', ch==='UNC' ? 'Charges unclear, so refund everything within 120 days.' : 'No RSO for California or Gift-Giver.'));
-        steps.push(confirmRefund());
+        if(req==='CR'){
+          steps.push(step(ch==='UNC' ? 'Cancel and refund all CZ charges' : 'Cancel and refund every mentioned charge in full, any age', ch==='UNC' ? 'Charges unclear, so refund everything within 120 days.' : 'No RSO for California or Gift-Giver.'));
+          steps.push(confirmRefund());
+        } else if(req==='CO'){ steps.push(step('Cancel', 'No refund unless they ask for one.')); steps.push(confirmCancel()); }
+        else steps.push(step('Answer the inquiry', 'If they ask to cancel or refund, follow that path at L2.'));
         return {L, notes, steps, offer, status:'Close the ticket.'};
       }
       if(type==='GG' && req==='CO'){
@@ -510,10 +511,11 @@ ol.steps>li::before{content:counter(s);width:26px;height:26px;border-radius:50%;
 
     if(type==='DSC'){
       notes.push(['na','Already discounted: no SRO.']);
-      if(L==='L2'){ steps.push(step('Ask approval in Slack', 'Include your path code. Send a holding reply and snooze.')); return {L, notes, steps, offer:false, status:'Snooze until Steve replies.'}; }
       steps.push(step('Explain the charge and their discounted rate (VVR)', ''));
-      if(req!=='CI'){ steps.push(step('Cancel the membership', 'No refund: they accepted the discounted rate.')); steps.push(confirmCancel()); }
-      steps.push(step('If they escalate', 'L2 → ask approval. L3 trigger → follow L3.'));
+      if(req!=='CI') steps.push(step('Cancel the membership', req==='CR' ? 'Refund refused: they accepted the discounted rate.' : 'No refund.'));
+      if(L==='L2'){ offer = true; steps.push(step('Offer a 50% refund of the previous month\'s charge', 'No approval needed. Nothing beyond that.', [['Accepts','Request it. Close.'],['L3 trigger','Switch to L3.'],['Silent','Close, no further action.']])); return {L, notes, steps, offer, status:''}; }
+      if(req!=='CI') steps.push(confirmCancel());
+      steps.push(step('If they escalate', 'L2 → offer 50% of the previous month\'s charge, no approval. L3 trigger → follow L3.'));
       return {L, notes, steps, offer, status:'Close the ticket.'};
     }
 
@@ -552,7 +554,7 @@ ol.steps>li::before{content:counter(s);width:26px;height:26px;border-radius:50%;
   function render(){
     document.querySelectorAll('.opts button').forEach(b=>b.setAttribute('aria-pressed', S[b.dataset.k]===b.dataset.v));
     document.getElementById('type-hint').textContent = typeHints[S.type];
-    try { localStorage.setItem('vipPath6', JSON.stringify(S)); } catch(e){}
+    try { localStorage.setItem('vipPath7', JSON.stringify(S)); } catch(e){}
     const r = compute();
     const showCh = S.req==='CR' || r.L!=='L1';
     const segs = [chip(r.L, cls[r.L]), chip(S.type,'ty'), chip(S.req)];
@@ -567,7 +569,7 @@ ol.steps>li::before{content:counter(s);width:26px;height:26px;border-radius:50%;
 
   const SC = [
     ['VIP-MVC','Missed VIP cancellation', ['The membership should have been canceled after a confirmed whole-order cancellation or return.','Find the date that was confirmed (order history, earlier tickets, Reign notes).','Refund every VIP charge processed after that date in full: CZ or SZ, mentioned or not.','No SRO, no RSO.']],
-    ['VIP-DSP','Disputed or flagged charges', ['We never contest a dispute.','Flag shows Refunded → nothing to refund; tell them the bank is handling it.','Flag (Chargeback, RDR, CDRN, Ethoca) but not showing Refunded → submit a refund request so the processor can refund it.','Flags in Reign but the customer doesn\'t mention them → at least L2: refund all remaining CZ, RSO on SZ, approval if unclear.','Customer mentions or threatens a dispute → L3.']],
+    ['VIP-DSP','Disputed or flagged charges', ['We never contest a dispute.','Flag shows Refunded → nothing to refund; tell them the bank is handling it.','Flag (Chargeback, RDR, CDRN, Ethoca, NMI / NMI Webhook) but not showing Refunded → submit a refund request so the processor can refund it.','Flags in Reign but the customer doesn\'t mention them → at least L2: refund all remaining CZ, RSO on SZ, approval if unclear.','Customer mentions or threatens a dispute → L3.']],
     ['VIP-DEC','Declined charge', ['The charge didn\'t go through. Any pending amount is released in 3–7 business days.','Cancel right away, no SRO.','Earlier charges mentioned for refund → follow their level.']],
     ['VIP-RTY','Several lines on the bank statement', ['Usually declined retries, not separate charges.','Explain they didn\'t complete and will be released.']],
     ['VIP-PTL','Tried to cancel in the portal', ['Includes "the code never arrived".','Cancel without an SRO. The portal already showed one.','Submit with reason "Portal – code not sent".','Refund asked → follow their level, minus the SRO.']],
