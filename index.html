@@ -257,7 +257,7 @@ ol.steps>li::before{content:counter(s);width:26px;height:26px;border-radius:50%;
     <h2><span class="n">03</span>Ground Rules</h2>
     <p class="lede">These apply to every VIP ticket on every brand.</p>
     <ol class="rules">
-      <li><span class="chip acc">GR-1</span><div><b>Only process the charges the customer mentions.</b><span class="d">A date or timeframe counts ("since June", "10 months"). Exceptions: L3 (refund all charges), disputed flags in Reign (VIP-DSP), and a missed cancellation (VIP-MVC).</span></div></li>
+      <li><span class="chip acc">GR-1</span><div><b>Only process the charges the customer mentions.</b><span class="d">A date or timeframe counts ("since June", "10 months"). Exceptions: L3 with unclear charges (refund all), disputed flags in Reign (VIP-DSP), and a missed cancellation (VIP-MVC).</span></div></li>
       <li><span class="chip acc">GR-2</span><div><b>Zone each charge by its own processed date in Reign.</b><span class="d">0–120 days is CZ, 121+ is SZ. Check every charge; don't assume "the last 4".</span></div></li>
       <li><span class="chip acc">GR-3</span><div><b>Never bring up charges the customer didn't mention.</b></div></li>
       <li><span class="chip acc">GR-4</span><div><b>Every submitted request is treated as done.</b><span class="d">Once it's in #cs-vip-requests, confirm it to the customer right away and give the bank timeline (3–5 business days for refunds). The processor handles requests within 24 hours.</span></div></li>
@@ -295,7 +295,7 @@ ol.steps>li::before{content:counter(s);width:26px;height:26px;border-radius:50%;
         <div class="body">
           <div><div class="k">Sounds like</div><p class="quote">"I'm reporting this to my bank." · "I'll file with the BBB." · "My lawyer will contact you."</p></div>
           <div><div class="k">Triggers</div><ul><li>Bank dispute, chargeback, fraud report to the bank</li><li>BBB, Attorney General, lawyer</li><li>Trustpilot, social media, reviews</li><li>A bank writing for the customer</li></ul></div>
-          <div><div class="k">You do</div><ul><li>No offers, no approval</li><li>Cancel and refund all VIP charges, any age, mentioned or not</li></ul></div>
+          <div><div class="k">You do</div><ul><li>No offers, no approval</li><li>Cancel and refund mentioned charges, any age</li><li>Charges unclear → refund all</li></ul></div>
         </div>
       </article>
     </div>
@@ -321,11 +321,11 @@ ol.steps>li::before{content:counter(s);width:26px;height:26px;border-radius:50%;
         <tr><td><span class="chip ty">STD</span><span class="sub">Standard</span></td>
           <td class="c1"><ul><li><span class="if">First</span><span>VVR + SRO</span></li><li><span class="if">Cancel only</span><span>Cancel, no refund</span></li><li><span class="if">CZ</span><span>Cancel, offer 3 items / credit; insists → refund all mentioned CZ</span></li><li><span class="if">SZ</span><span>RSO 50% → 65% → approval</span></li><li><span class="if">Mix</span><span>Refund CZ, RSO on SZ</span></li></ul></td>
           <td class="c2"><ul><li><span class="if">First</span><span>VVR, no SRO</span></li><li><span class="if">CZ</span><span>Refund mentioned in full</span></li><li><span class="if">SZ</span><span>RSO</span></li><li><span class="if">RSO declined</span><span>Ask approval</span></li></ul></td>
-          <td class="c3"><ul><li><span class="if">Refund</span><span>All charges, any age</span></li><li><span class="if">Offers</span><span>None, no approval</span></li></ul></td></tr>
+          <td class="c3"><ul><li><span class="if">Refund</span><span>Mentioned, any age</span></li><li><span class="if">Unclear</span><span>All charges</span></li><li><span class="if">Offers</span><span>None, no approval</span></li></ul></td></tr>
         <tr><td><span class="chip ty">CA</span> <span class="chip ty">GG</span><span class="sub">California · Gift-Giver (MA)</span></td>
           <td class="c1"><ul><li><span class="if">First</span><span>SRO once</span></li><li><span class="if">Refund</span><span>Mentioned, in full, any age</span></li><li><span class="if">Unclear</span><span>Ask which charges</span></li><li><span class="if">GG cancel only</span><span>Cancel now, no SRO</span></li></ul></td>
           <td class="c2"><ul><li><span class="if">Offers</span><span>None</span></li><li><span class="if">Cancel only</span><span>Cancel, no refund</span></li><li><span class="if">Refund</span><span>Mentioned, any age</span></li><li><span class="if">Unclear</span><span>All CZ</span></li></ul></td>
-          <td class="c3"><ul><li><span class="if">Refund</span><span>All charges, any age</span></li><li><span class="if">Offers</span><span>None, no approval</span></li></ul></td></tr>
+          <td class="c3"><span class="same">Same as STD L3</span></td></tr>
         <tr><td><span class="chip ty">OTP</span><span class="sub">One-time purchase</span></td>
           <td class="c1"><span class="same">Same as STD L1</span></td>
           <td class="c2"><span class="same">Same as STD L2</span></td>
@@ -391,7 +391,7 @@ ol.steps>li::before{content:counter(s);width:26px;height:26px;border-radius:50%;
           <li><span class="chip ty">OTP</span> is <b>any brand</b>: placed one order and then got VIP charges. A gift-giver on another brand is OTP. OTP follows the Standard path: SRO first.</li>
         </ul></div></details>
       <details id="faq-ca"><summary>Why does California get a lighter path?</summary><div class="a">
-        <p>Most BBB complaints and bank disputes come from California customers. We keep the pitch to one SRO and refund what they mention, any age. At L2, no offers: refund what they mention (all CZ if unclear). At L3, refund all charges.</p></div></details>
+        <p>Most BBB complaints and bank disputes come from California customers. We keep the pitch to one SRO and refund what they mention, any age. At L2, no offers: refund what they mention (all CZ if unclear). At L3, the normal L3 rule: refund mentioned charges, all if unclear.</p></div></details>
       <details id="faq-mix"><summary>CZ, SZ or Mix: how do I pick?</summary><div class="a">
         <ul><li><span class="chip cz">CZ</span>: every charge they mention is 0–120 days old. Cancel and offer 3 items / store credit per charge. If they insist, refund all mentioned CZ charges in full.</li><li><span class="chip sz">SZ</span>: every charge they mention is 121+ days old. Offer the RSO: 50%, then 65% if they push.</li><li><span class="chip mix">MIX</span>: some are CZ, some SZ. Refund the CZ ones in full and make one RSO on the SZ ones.</li><li><span class="chip">UNC</span>: you can't tell which charges they mean. Ask first.</li></ul></div></details>
       <details id="faq-silent"><summary>The customer went silent after the SRO. What do I refund?</summary><div class="a">
@@ -435,7 +435,7 @@ ol.steps>li::before{content:counter(s);width:26px;height:26px;border-radius:50%;
     DSC:'Already pays the 65%-off rate. Refund refused; L2 gets 50% of the previous month.'
   };
   let S = {level:'L1', type:'STD', req:'CR', ch:'CZ'};
-  try { const saved = JSON.parse(localStorage.getItem('vipPath8')||'null'); if(saved && saved.type) S = Object.assign(S, saved); } catch(e){}
+  try { const saved = JSON.parse(localStorage.getItem('vipPath9')||'null'); if(saved && saved.type) S = Object.assign(S, saved); } catch(e){}
 
   const chip = (t, c='') => `<span class="chip ${c}">${t}</span>`;
 
@@ -465,7 +465,8 @@ ol.steps>li::before{content:counter(s);width:26px;height:26px;border-radius:50%;
     if(L==='L3'){
       notes.push(['n3','L3: no offers and no approval needed.']);
       steps.push(step('Acknowledge and explain the charge briefly', 'What VIP is and how it was added at checkout.'));
-      steps.push(step('Cancel and refund all VIP charges, any age', 'Mentioned or not, CZ and SZ alike, every customer type.'));
+      if(ch==='UNC') steps.push(step('Cancel and refund all VIP charges, any age', 'Charges unclear, so refund all.'));
+      else steps.push(step('Cancel and refund every mentioned charge, any age', 'CZ and SZ alike. Flagged charges not showing Refunded are included (VIP-DSP).'));
       steps.push(confirmRefund());
       return {L, notes, steps, offer, status:'Close the ticket. If they keep threatening after the refund, tag Steve.'};
     }
@@ -552,7 +553,7 @@ ol.steps>li::before{content:counter(s);width:26px;height:26px;border-radius:50%;
   function render(){
     document.querySelectorAll('.opts button').forEach(b=>b.setAttribute('aria-pressed', S[b.dataset.k]===b.dataset.v));
     document.getElementById('type-hint').textContent = typeHints[S.type];
-    try { localStorage.setItem('vipPath8', JSON.stringify(S)); } catch(e){}
+    try { localStorage.setItem('vipPath9', JSON.stringify(S)); } catch(e){}
     const r = compute();
     const showCh = S.req==='CR' || r.L!=='L1';
     const segs = [chip(r.L, cls[r.L]), chip(S.type,'ty'), chip(S.req)];
