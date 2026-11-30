@@ -205,6 +205,7 @@ ol.steps>li::before{content:counter(s);width:26px;height:26px;border-radius:50%;
         <tr><td>Wellvi</td><td><span class="chip">WV</span></td><td class="num">$49.99</td><td class="num">$17.50</td><td class="num">21 days</td><td>members.trywellvi.com</td></tr>
         <tr><td>Hematos</td><td><span class="chip">HT</span></td><td class="num">$49.99</td><td class="num">$17.50</td><td class="num">21 days</td><td>members.myhematos.com</td></tr>
         <tr><td>Hemaros</td><td><span class="chip">HR</span></td><td class="num">$49.99</td><td class="num">$17.50</td><td class="num">21 days</td><td>members.myhemaros.com</td></tr>
+        <tr><td>MyKarmi</td><td><span class="chip">MK</span></td><td class="num">$49.99</td><td class="num">$17.50</td><td class="num">10 days</td><td>No portal yet</td></tr>
         <tr><td>Hemaris</td><td><span class="chip">HI</span></td><td class="num">$49.99</td><td class="num">$17.50</td><td class="num">21 days</td><td>members.myhemaris.com</td></tr>
       </tbody>
     </table></div>
@@ -222,7 +223,7 @@ ol.steps>li::before{content:counter(s);width:26px;height:26px;border-radius:50%;
       </dl></div>
       <div class="codegroup"><h3>Offers</h3><dl>
         <div class="row"><dt><span class="chip acc">SRO</span></dt><dd><b>Subscription Retention Offer.</b> 65% off to keep an active membership.</dd></div>
-        <div class="row"><dt><span class="chip sz">RSO</span></dt><dd><b>Revenue Saving Offer.</b> One offer on SZ charges: 50% refund, or 3 items / store credit per charge. More than that needs approval.</dd></div>
+        <div class="row"><dt><span class="chip sz">RSO</span></dt><dd><b>Revenue Saving Offer.</b> On SZ charges: 50% refund, or 3 items / store credit per charge. SZ-only cases can go to 65% if they push; more needs approval.</dd></div>
         <div class="row"><dt><span class="chip">VVR</span></dt><dd><b>VIP Value Recap.</b> Explain the benefits they had: member pricing, free shipping, early access. No discount.</dd></div>
       </dl></div>
       <div class="codegroup"><h3>Charges</h3><dl>
@@ -241,7 +242,7 @@ ol.steps>li::before{content:counter(s);width:26px;height:26px;border-radius:50%;
         <div class="row"><dt><span class="chip ty">CA</span></dt><dd>California shipping or billing address</dd></div>
         <div class="row"><dt><span class="chip ty">GG</span></dt><dd>Gift-Giver on Mamafique (MA)</dd></div>
         <div class="row"><dt><span class="chip ty">OTP</span></dt><dd>One-time purchase, any brand</dd></div>
-        <div class="row"><dt><span class="chip ty">RNA</span></dt><dd>Retention not appropriate</dd></div>
+        <div class="row"><dt><span class="chip ty">RNA</span></dt><dd>Retention not appropriate: canceled or returned order, product issue, medical reason, pregnancy loss, bereavement</dd></div>
         <div class="row"><dt><span class="chip ty">DSC</span></dt><dd>Already on the discounted rate</dd></div>
       </dl></div>
       <div class="codegroup"><h3>References</h3><dl>
@@ -256,7 +257,7 @@ ol.steps>li::before{content:counter(s);width:26px;height:26px;border-radius:50%;
     <h2><span class="n">03</span>Ground Rules</h2>
     <p class="lede">These apply to every VIP ticket on every brand.</p>
     <ol class="rules">
-      <li><span class="chip acc">GR-1</span><div><b>Only process the charges the customer mentions.</b><span class="d">A date or timeframe counts ("since June", "10 months"). Exceptions: L3 with unclear charges, CA/GG at L2–L3, and disputed flags in Reign (VIP-DSP).</span></div></li>
+      <li><span class="chip acc">GR-1</span><div><b>Only process the charges the customer mentions.</b><span class="d">A date or timeframe counts ("since June", "10 months"). Exceptions: L3 with unclear charges, CA/GG at L3, disputed flags in Reign (VIP-DSP), and a missed cancellation (VIP-MVC).</span></div></li>
       <li><span class="chip acc">GR-2</span><div><b>Zone each charge by its own processed date in Reign.</b><span class="d">0–120 days is CZ, 121+ is SZ. Check every charge; don't assume "the last 4".</span></div></li>
       <li><span class="chip acc">GR-3</span><div><b>Never bring up charges the customer didn't mention.</b></div></li>
       <li><span class="chip acc">GR-4</span><div><b>Every submitted request is treated as done.</b><span class="d">Once it's in #cs-vip-requests, confirm it to the customer right away and give the bank timeline (3–5 business days for refunds). The processor handles requests within 24 hours.</span></div></li>
@@ -293,7 +294,7 @@ ol.steps>li::before{content:counter(s);width:26px;height:26px;border-radius:50%;
         <div class="head"><div class="tag">L3 · RED</div><h3>High-Risk</h3></div>
         <div class="body">
           <div><div class="k">Sounds like</div><p class="quote">"I'm reporting this to my bank." · "I'll file with the BBB." · "My lawyer will contact you."</p></div>
-          <div><div class="k">Triggers</div><ul><li>Bank dispute, chargeback, fraud report to the bank</li><li>BBB, Attorney General, lawyer</li><li>Trustpilot, social media, reviews</li><li>Miscarriage or pregnancy loss</li><li>A bank writing for the customer</li></ul></div>
+          <div><div class="k">Triggers</div><ul><li>Bank dispute, chargeback, fraud report to the bank</li><li>BBB, Attorney General, lawyer</li><li>Trustpilot, social media, reviews</li><li>A bank writing for the customer</li></ul></div>
           <div><div class="k">You do</div><ul><li>No offers, no approval</li><li>Cancel and refund mentioned charges, any age</li><li>Charges unclear → refund all</li></ul></div>
         </div>
       </article>
@@ -318,18 +319,18 @@ ol.steps>li::before{content:counter(s);width:26px;height:26px;border-radius:50%;
       <thead><tr><th>Customer type</th><th class="h1">L1 · Calm</th><th class="h2">L2 · Upset</th><th class="h3">L3 · High-Risk</th></tr></thead>
       <tbody>
         <tr><td><span class="chip ty">STD</span><span class="sub">Standard</span></td>
-          <td class="c1"><ul><li><span class="if">First</span><span>VVR + SRO</span></li><li><span class="if">Cancel only</span><span>Cancel, no refund</span></li><li><span class="if">1 CZ</span><span>Product first, then refund</span></li><li><span class="if">Several CZ</span><span>Refund in full</span></li><li><span class="if">SZ</span><span>RSO</span></li></ul></td>
+          <td class="c1"><ul><li><span class="if">First</span><span>VVR + SRO</span></li><li><span class="if">Cancel only</span><span>Cancel, no refund</span></li><li><span class="if">CZ</span><span>Cancel, offer 3 items / credit; insists → refund all mentioned CZ</span></li><li><span class="if">SZ</span><span>RSO 50% → 65% → approval</span></li><li><span class="if">Mix</span><span>Refund CZ, RSO on SZ</span></li></ul></td>
           <td class="c2"><ul><li><span class="if">First</span><span>VVR, no SRO</span></li><li><span class="if">CZ</span><span>Refund mentioned in full</span></li><li><span class="if">SZ</span><span>RSO</span></li><li><span class="if">RSO declined</span><span>Ask approval</span></li></ul></td>
           <td class="c3"><ul><li><span class="if">Named</span><span>Refund mentioned, any age</span></li><li><span class="if">Unclear</span><span>Refund all</span></li><li><span class="if">Offers</span><span>None, no approval</span></li></ul></td></tr>
         <tr><td><span class="chip ty">CA</span> <span class="chip ty">GG</span><span class="sub">California · Gift-Giver (MA)</span></td>
           <td class="c1"><ul><li><span class="if">First</span><span>SRO once</span></li><li><span class="if">Refund</span><span>Mentioned, in full, any age</span></li><li><span class="if">Unclear</span><span>Ask which charges</span></li><li><span class="if">GG cancel only</span><span>Cancel now, no SRO</span></li></ul></td>
-          <td class="c2"><ul><li><span class="if">Refund</span><span>All charges, any age</span></li><li><span class="if">Offers</span><span>None</span></li></ul></td>
+          <td class="c2"><ul><li><span class="if">Refund</span><span>Mentioned, any age</span></li><li><span class="if">Unclear</span><span>All CZ</span></li><li><span class="if">Offers</span><span>None</span></li></ul></td>
           <td class="c3"><ul><li><span class="if">Refund</span><span>All charges, any age</span></li><li><span class="if">Offers</span><span>None, no approval</span></li></ul></td></tr>
         <tr><td><span class="chip ty">OTP</span><span class="sub">One-time purchase</span></td>
           <td class="c1"><ul><li><span class="if">Inquiry / cancel</span><span>Same as STD L1</span></li><li><span class="if">Cancel + refund</span><span>Treat as L2</span></li></ul></td>
           <td class="c2"><span class="same">Same as STD L2</span></td>
           <td class="c3"><span class="same">Same as STD L3</span></td></tr>
-        <tr><td><span class="chip ty">RNA</span><span class="sub">Retention not appropriate</span></td>
+        <tr><td><span class="chip ty">RNA</span><span class="sub">Retention not appropriate: canceled/returned order, product issue, medical, pregnancy loss, bereavement</span></td>
           <td class="c1"><ul><li><span class="if">Offers</span><span>No SRO, no RSO</span></li><li><span class="if">Refund</span><span>Mentioned charges</span></li><li><span class="if">Unclear</span><span>All CZ</span></li></ul></td>
           <td class="c2"><span class="same">Same as RNA L1</span></td>
           <td class="c3"><span class="same">Same as STD L3</span></td></tr>
@@ -365,20 +366,20 @@ ol.steps>li::before{content:counter(s);width:26px;height:26px;border-radius:50%;
         <p>The old Notion templates are being rebuilt into one shared set for all brands. Until then, when you use an old template: offer 65% (not 60%), don't claim an approval that didn't happen (GR-5), and don't use the old "Escalation" wording.</p></div></details>
       <details id="faq-sro-rso"><summary>What's the difference between the SRO and the RSO?</summary><div class="a">
         <p><span class="chip acc">SRO</span> keeps an <b>active membership</b>: 65% off the rate going forward.</p>
-        <p><span class="chip sz">RSO</span> saves part of the money on <b>old SZ charges</b>: one offer of a 50% refund, or 3 items / store credit per charge.</p>
+        <p><span class="chip sz">RSO</span> saves part of the money on <b>old SZ charges</b>: a 50% refund, or 3 items / store credit per charge.</p>
         <p>The SRO comes first. The RSO only comes up when the customer asks for a refund on SZ charges.</p></div></details>
       <details id="faq-50-65"><summary>50%, 60%, 65%: which one do I offer?</summary><div class="a">
         <ul>
           <li><b>65% off the rate</b> = the SRO, to keep the membership active.</li>
-          <li><b>50% refund</b> = the RSO on SZ charges. There is only one RSO.</li>
-          <li><b>Anything more</b> than the RSO = ask approval.</li>
+          <li><b>SZ charges only:</b> offer a 50% refund first. If they push, offer 65%. More than 65% = ask approval.</li>
+          <li><b>Mixed (CZ + SZ):</b> refund the CZ charges in full and make one RSO on the SZ ones (50% or product). More = ask approval.</li>
           <li><b>60%</b> = the old retention offer. Don't use it.</li>
         </ul></div></details>
       <details id="faq-approval"><summary>When do I need approval?</summary><div class="a">
         <p>Only in these cases:</p>
         <ul>
           <li>L2 customer declines the RSO and stays calm</li>
-          <li>Customer pushes for more than the RSO on SZ charges</li>
+          <li>SZ only: customer wants more than 65%. Mixed: customer wants more than the RSO</li>
           <li>Already-discounted member (DSC) escalates</li>
           <li>You still can't tell the level or which charges they mean after asking</li>
           <li>A bank's request doesn't match the account (tag Steve)</li>
@@ -391,11 +392,11 @@ ol.steps>li::before{content:counter(s);width:26px;height:26px;border-radius:50%;
           <li><span class="chip ty">OTP</span> is <b>any brand</b>: placed one order and then got VIP charges. A gift-giver on another brand is OTP. Cancel + refund requests skip the SRO and follow L2.</li>
         </ul></div></details>
       <details id="faq-ca"><summary>Why does California get a lighter path?</summary><div class="a">
-        <p>Most BBB complaints and bank disputes come from California customers. We keep the pitch to one SRO and refund what they mention. At L2 or L3, we refund all charges.</p></div></details>
+        <p>Most BBB complaints and bank disputes come from California customers. We keep the pitch to one SRO and refund what they mention, any age. At L2, no offers: refund what they mention (all CZ if unclear). At L3, refund all charges.</p></div></details>
       <details id="faq-mix"><summary>CZ, SZ or Mix: how do I pick?</summary><div class="a">
-        <ul><li><span class="chip cz">CZ</span>: every charge they mention is 0–120 days old. One charge → product first, then refund. Several → refund all in full.</li><li><span class="chip sz">SZ</span>: every charge they mention is 121+ days old. Offer the RSO.</li><li><span class="chip mix">MIX</span>: some are CZ, some SZ. Refund the CZ ones in full and offer the RSO on the SZ ones.</li><li><span class="chip">UNC</span>: you can't tell which charges they mean. Ask first.</li></ul></div></details>
-      <details id="faq-silent"><summary>The customer went silent after the SRO. Which charge do I refund?</summary><div class="a">
-        <p>If they asked to cancel and refund, cancel and refund the <b>latest charge only</b>. It's the most recent CZ charge, the one the bank can still reverse. If they come back later about other charges, follow the path for those.</p></div></details>
+        <ul><li><span class="chip cz">CZ</span>: every charge they mention is 0–120 days old. Cancel and offer 3 items / store credit per charge. If they insist, refund all mentioned CZ charges in full.</li><li><span class="chip sz">SZ</span>: every charge they mention is 121+ days old. Offer the RSO: 50%, then 65% if they push.</li><li><span class="chip mix">MIX</span>: some are CZ, some SZ. Refund the CZ ones in full and make one RSO on the SZ ones.</li><li><span class="chip">UNC</span>: you can't tell which charges they mean. Ask first.</li></ul></div></details>
+      <details id="faq-silent"><summary>The customer went silent after the SRO. What do I refund?</summary><div class="a">
+        <p>Do what they originally asked (GR-8). If they asked to cancel and refund, cancel and refund <b>every mentioned CZ charge</b>, since those are still disputable. Mentioned SZ charges get no refund on silence. If they come back later, follow the path for those charges.</p></div></details>
       <details id="faq-confirm"><summary>When do I confirm a refund or cancellation to the customer?</summary><div class="a">
         <p>Right away. Every request submitted in #cs-vip-requests is treated as done. Tell them it's being processed and that refunds reach their account in 3–5 business days, depending on the bank. The processor handles requests within 24 hours (GR-4).</p></div></details>
       <details id="faq-dsc"><summary>An already-discounted member asks for a refund. Why no refund?</summary><div class="a">
@@ -431,11 +432,11 @@ ol.steps>li::before{content:counter(s);width:26px;height:26px;border-radius:50%;
     CA:'Shipping or billing address in California.',
     GG:'Bought for someone else on Mamafique. Other brands → OTP.',
     OTP:'Placed one order, then got VIP charges. Any brand.',
-    RNA:'Order canceled or returned, product issue, medical reason, bereavement or family emergency.',
+    RNA:'Order canceled or returned, product issue, medical reason, pregnancy loss, bereavement or family emergency.',
     DSC:'Already pays the 65%-off rate.'
   };
   let S = {level:'L1', type:'STD', req:'CR', ch:'CZ'};
-  try { const saved = JSON.parse(localStorage.getItem('vipPath5')||'null'); if(saved && saved.type) S = Object.assign(S, saved); } catch(e){}
+  try { const saved = JSON.parse(localStorage.getItem('vipPath6')||'null'); if(saved && saved.type) S = Object.assign(S, saved); } catch(e){}
 
   const chip = (t, c='') => `<span class="chip ${c}">${t}</span>`;
 
@@ -452,14 +453,16 @@ ol.steps>li::before{content:counter(s);width:26px;height:26px;border-radius:50%;
     if(br) h += `<div class="br">${br.map(([a,b])=>`<div><b>${a}</b><span>${b}</span></div>`).join('')}</div>`;
     return h + '</div></li>';
   }
-  const confirmStep = () => step('Confirm in one reply', 'As soon as the request is submitted: it\'s being processed, and refunds reach their account in 3–5 business days (GR-4).');
+  const confirmRefund = () => step('Confirm in one reply', 'As soon as the request is submitted: membership canceled, refund being processed, and it reaches their account in 3–5 business days (GR-4).');
+  const confirmCancel = () => step('Confirm the cancellation', 'As soon as the request is submitted: membership canceled, no further charges (GR-4).');
   const RSO = chip('RSO','sz'), SRO = chip('SRO','acc');
 
   function compute(){
     const {type, level, req, ch} = S;
     const notes = []; const steps = []; let offer = false;
     let L = level;
-    if(type==='OTP' && req==='CR' && L==='L1'){ L='L2'; notes.push(['n2','One-time purchaser asking to cancel and refund: handled as L2.']); }
+    const cz = ch==='CZ'||ch==='MIX', sz = ch==='SZ'||ch==='MIX';
+    if(type==='OTP' && req==='CR' && L==='L1'){ L='L2'; notes.push(['n2','One-time purchaser asking to cancel and refund: handled as L2 (no SRO).']); }
 
     if(L==='L3'){
       notes.push(['n3','L3: no offers and no approval needed.']);
@@ -467,31 +470,32 @@ ol.steps>li::before{content:counter(s);width:26px;height:26px;border-radius:50%;
       if(type==='CA'||type==='GG') steps.push(step('Cancel and refund all VIP charges, any age', 'California and Gift-Giver at L3: mentioned or not.'));
       else if(ch==='UNC') steps.push(step('Cancel and refund all VIP charges, any age', 'No charges named or unclear, so refund all.'));
       else steps.push(step('Cancel and refund every mentioned charge, any age', 'CZ and SZ alike. Flagged charges not showing Refunded are included (VIP-DSP).'));
-      steps.push(confirmStep());
+      steps.push(confirmRefund());
       return {L, notes, steps, offer, status:'Close the ticket. If they keep threatening after the refund, tag Steve.'};
     }
 
     if(type==='RNA'){
       notes.push(['na','RNA: no SRO and no RSO.']);
       steps.push(step('Acknowledge their situation and explain the charge', ''));
-      if(req==='CR') steps.push(step(ch==='UNC' ? 'Cancel and refund all CZ charges' : 'Cancel and refund every mentioned charge', ch==='UNC' ? 'Charges unclear, so refund everything within 120 days.' : 'In full, any zone.'));
-      else steps.push(step('Cancel the membership', 'No refund unless they ask for one.'));
-      steps.push(confirmStep());
+      if(req==='CR'){
+        steps.push(step(ch==='UNC' ? 'Cancel and refund all CZ charges' : 'Cancel and refund every mentioned charge in full', ch==='UNC' ? 'Charges unclear, so refund everything within 120 days.' : 'Any zone. No 50% step.'));
+        steps.push(confirmRefund());
+      } else { steps.push(step('Cancel the membership', 'No refund unless they ask for one.')); steps.push(confirmCancel()); }
       return {L, notes, steps, offer, status:'Close the ticket.'};
     }
 
     if(type==='CA'||type==='GG'){
       const nm = type==='CA' ? 'California' : 'Gift-Giver';
       if(L==='L2'){
-        notes.push(['n2', nm+' at L2: refund everything, no offers.']);
+        notes.push(['n2', nm+' at L2: no offers. Refund what they mention.']);
         steps.push(step('Acknowledge and explain the charge (VVR)', 'No discount pitch.'));
-        steps.push(step('Cancel and refund all VIP charges, any age', 'Mentioned or not.'));
-        steps.push(confirmStep());
+        steps.push(step(ch==='UNC' ? 'Cancel and refund all CZ charges' : 'Cancel and refund every mentioned charge in full, any age', ch==='UNC' ? 'Charges unclear, so refund everything within 120 days.' : 'No RSO for California or Gift-Giver.'));
+        steps.push(confirmRefund());
         return {L, notes, steps, offer, status:'Close the ticket.'};
       }
       if(type==='GG' && req==='CO'){
         steps.push(step('Cancel right away', 'Gift-Giver asking to cancel only: no SRO.'));
-        steps.push(confirmStep());
+        steps.push(confirmCancel());
         return {L, notes, steps, offer, status:'Close the ticket.'};
       }
       offer = true;
@@ -508,42 +512,39 @@ ol.steps>li::before{content:counter(s);width:26px;height:26px;border-radius:50%;
       notes.push(['na','Already discounted: no SRO.']);
       if(L==='L2'){ steps.push(step('Ask approval in Slack', 'Include your path code. Send a holding reply and snooze.')); return {L, notes, steps, offer:false, status:'Snooze until Steve replies.'}; }
       steps.push(step('Explain the charge and their discounted rate (VVR)', ''));
-      if(req!=='CI') steps.push(step('Cancel the membership', 'No refund: they accepted the discounted rate.'));
+      if(req!=='CI'){ steps.push(step('Cancel the membership', 'No refund: they accepted the discounted rate.')); steps.push(confirmCancel()); }
       steps.push(step('If they escalate', 'L2 → ask approval. L3 trigger → follow L3.'));
       return {L, notes, steps, offer, status:'Close the ticket.'};
     }
 
-    const czPart = ch==='CZ'||ch==='MIX';
-    const szPart = ch==='MIX'||ch==='SZ';
-
     if(L==='L2'){
       notes.push(['n2','L2: no SRO. Explain, then refund mentioned CZ in full.']);
       steps.push(step('Acknowledge and explain the charge (VVR)', 'What it is and the benefits they had. No discount pitch.'));
-      if(req==='CR' || type==='OTP'){
+      if(req==='CR'){
         if(ch==='UNC') steps.push(step('Ask which charges they mean', 'GR-1. Still unclear → ask approval.'));
         else {
-          if(czPart) steps.push(step('Cancel and refund every mentioned CZ charge in full', 'No options offered on CZ.'));
-          else steps.push(step('Cancel the membership', ''));
-          if(szPart){ offer = true; steps.push(step(`Offer the ${RSO} on mentioned SZ charges`, '50% refund, or 3 items / store credit per charge.', [['Accepts','Request it. Close.'],['Declines, calm','Ask approval.'],['L3 trigger','Switch to L3.'],['Silent','Close, no further action.']])); }
-          if(!szPart) steps.push(confirmStep());
+          steps.push(cz ? step('Cancel and refund every mentioned CZ charge in full', 'No options offered at L2.') : step('Cancel the membership', ''));
+          if(sz){ offer = true; steps.push(step(`Offer the ${RSO} on mentioned SZ charges`, '50% refund, or 3 items / store credit per charge.', [['Accepts','Request it. Close.'],['Declines, calm','Ask approval.'],['L3 trigger','Switch to L3.'],['Silent','Close, no further action.']])); }
+          else steps.push(confirmRefund());
         }
-      } else if(req==='CO'){ steps.push(step('Cancel', 'No refund unless they ask.')); steps.push(confirmStep()); }
+      } else if(req==='CO'){ steps.push(step('Cancel', 'No refund unless they ask.')); steps.push(confirmCancel()); }
       else steps.push(step('Answer the inquiry', 'If they ask to cancel or refund, follow that path at L2.'));
       return {L, notes, steps, offer, status: offer ? '' : 'Close the ticket.'};
     }
 
     offer = true;
+    const silentCR = ch==='UNC' ? 'After the follow-up, cancel. Refund only charges they named.' : cz ? 'After the follow-up, cancel and refund the mentioned CZ charges (still disputable).' : 'After the follow-up, cancel. No refund on SZ charges.';
     steps.push(step(`Explain the charge (VVR) and offer the ${SRO}`, '65% off to keep VIP.', [
       ['Accepts','Request the discount. Close.'],['Declines','Go to step 2.'],
-      ['Silent', req==='CR' ? 'After the follow-up, cancel and refund the latest charge only (it\'s a CZ charge the bank can still reverse).' : req==='CO' ? 'After the follow-up, cancel.' : 'Close. The offer stays open.']]));
+      ['Silent', req==='CR' ? silentCR : req==='CO' ? 'After the follow-up, cancel.' : 'Close. The offer stays open.']]));
     if(req==='CO') steps.push(step('Cancel', 'No refund. If they later ask for one, follow Cancel + refund.'));
     else if(req==='CI') steps.push(step('Declined and no cancellation asked', 'Membership stays active. Asks to cancel → cancel. Asks for a refund → Cancel + refund.'));
     else if(ch==='UNC') steps.push(step('Ask which charges they want reviewed', 'GR-1: only mentioned charges are processed.'));
-    else if(ch==='CZ') steps.push(step('Cancel, then handle the mentioned CZ charges', 'How many CZ charges did they mention?', [['One charge','Offer 3 items or store credit instead of a refund first. Declined or silent → refund it in full.'],['Several','Refund them all in full, including the first VIP charge.']]));
+    else if(ch==='CZ') steps.push(step('Cancel, then offer 3 items or store credit per charge', 'Any items from the brand\'s store. Store credit is only noted, never processed.', [['Accepts','Note it or request the shipment. Close.'],['Insists on refund','Refund every mentioned CZ charge in full, including the first VIP charge.'],['Silent','After the follow-up, refund the mentioned CZ charges.']]));
+    else if(ch==='SZ') steps.push(step(`Cancel, then offer the ${RSO}`, 'Benefits were active when these were billed, so no full refund. Offer 50% ("I\'ll try my best to get an approval for this") or 3 items / store credit per charge.', [['Accepts','Request it. Close.'],['Pushes','Offer a 65% refund.'],['Wants more than 65%','Ask approval.'],['Silent','Close, no further action.']]));
     else {
-      if(czPart) steps.push(step('Cancel and refund every mentioned CZ charge in full', 'Including the first VIP charge.'));
-      else steps.push(step('Cancel the membership', ''));
-      if(szPart) steps.push(step(`Offer the ${RSO} on mentioned SZ charges`, 'Benefits were active when these were billed, so no full refund. Offer 50% ("I\'ll try my best to get an approval for this") or 3 items / store credit per charge.', [['Accepts','Request it. Close.'],['Wants more','Ask approval.'],['Silent','Close, no further action.']]));
+      steps.push(step('Cancel and refund every mentioned CZ charge in full', 'Including the first VIP charge.'));
+      steps.push(step(`Offer the ${RSO} on the mentioned SZ charges`, 'One offer: 50% ("I\'ll try my best to get an approval for this") or 3 items / store credit per charge.', [['Accepts','Request it. Close.'],['Wants more','Ask approval.'],['Silent','Close, no further action.']]));
     }
     return {L, notes, steps, offer, status:''};
   }
@@ -551,7 +552,7 @@ ol.steps>li::before{content:counter(s);width:26px;height:26px;border-radius:50%;
   function render(){
     document.querySelectorAll('.opts button').forEach(b=>b.setAttribute('aria-pressed', S[b.dataset.k]===b.dataset.v));
     document.getElementById('type-hint').textContent = typeHints[S.type];
-    try { localStorage.setItem('vipPath5', JSON.stringify(S)); } catch(e){}
+    try { localStorage.setItem('vipPath6', JSON.stringify(S)); } catch(e){}
     const r = compute();
     const showCh = S.req==='CR' || r.L!=='L1';
     const segs = [chip(r.L, cls[r.L]), chip(S.type,'ty'), chip(S.req)];
@@ -565,6 +566,7 @@ ol.steps>li::before{content:counter(s);width:26px;height:26px;border-radius:50%;
   }
 
   const SC = [
+    ['VIP-MVC','Missed VIP cancellation', ['The membership should have been canceled after a confirmed whole-order cancellation or return.','Find the date that was confirmed (order history, earlier tickets, Reign notes).','Refund every VIP charge processed after that date in full: CZ or SZ, mentioned or not.','No SRO, no RSO.']],
     ['VIP-DSP','Disputed or flagged charges', ['We never contest a dispute.','Flag shows Refunded → nothing to refund; tell them the bank is handling it.','Flag (Chargeback, RDR, CDRN, Ethoca) but not showing Refunded → submit a refund request so the processor can refund it.','Flags in Reign but the customer doesn\'t mention them → at least L2: refund all remaining CZ, RSO on SZ, approval if unclear.','Customer mentions or threatens a dispute → L3.']],
     ['VIP-DEC','Declined charge', ['The charge didn\'t go through. Any pending amount is released in 3–7 business days.','Cancel right away, no SRO.','Earlier charges mentioned for refund → follow their level.']],
     ['VIP-RTY','Several lines on the bank statement', ['Usually declined retries, not separate charges.','Explain they didn\'t complete and will be released.']],
