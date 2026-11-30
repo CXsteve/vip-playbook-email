@@ -541,10 +541,10 @@ ol.steps>li::before{content:counter(s);width:26px;height:26px;border-radius:50%;
     if(req==='CO') steps.push(step('Cancel', 'No refund. If they later ask for one, follow Cancel + refund.'));
     else if(req==='CI') steps.push(step('Declined and no cancellation asked', 'Membership stays active. Asks to cancel → cancel. Asks for a refund → Cancel + refund.'));
     else if(ch==='UNC') steps.push(step('Ask which charges they want reviewed', 'GR-1: only mentioned charges are processed.'));
-    else if(ch==='CZ') steps.push(step('Cancel, then offer 3 items or store credit per charge', 'Any items from the brand\'s store. Store credit is only noted, never processed.', [['Accepts','Note it or request the shipment. Close.'],['Insists on refund','Refund every mentioned CZ charge in full, including the first VIP charge.'],['Silent','After the follow-up, refund the mentioned CZ charges.']]));
+    else if(ch==='CZ') steps.push(step('Cancel, then offer 3 items or store credit per charge', 'Any items from the brand\'s store. Store credit is only noted, never processed.', [['Accepts','Note it or request the shipment. Close.'],['Insists on refund','Refund every mentioned CZ charge in full.'],['Silent','After the follow-up, refund the mentioned CZ charges.']]));
     else if(ch==='SZ') steps.push(step(`Cancel, then offer the ${RSO}`, 'Recap the benefits they had (VVR): they were active when these were billed, so no full refund. Then offer store credit / 3 items per charge, or 50% ("I\'ll try my best to get an approval for this").', [['Accepts','Request it. Close.'],['Pushes','Offer a 65% refund.'],['Wants more than 65%','Ask approval.'],['Silent','Close, no further action.']]));
     else {
-      steps.push(step('Cancel and refund every mentioned CZ charge in full', 'Including the first VIP charge.'));
+      steps.push(step('Cancel and refund every mentioned CZ charge in full', 'SZ charges get the RSO below.'));
       steps.push(step(`Offer the ${RSO} on the mentioned SZ charges`, 'Recap the benefits they had (VVR), then one offer: store credit / 3 items per charge, or 50% ("I\'ll try my best to get an approval for this").', [['Accepts','Request it. Close.'],['Wants more','Ask approval.'],['Silent','Close, no further action.']]));
     }
     return {L, notes, steps, offer, status:''};
