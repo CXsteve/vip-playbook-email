@@ -105,7 +105,12 @@ td .sub{display:block;color:var(--muted);font-size:12.5px;margin-top:2px}
 .rules{list-style:none;padding:0;margin:0;background:var(--surface);border:1px solid var(--line);border-radius:10px}
 .rules li{display:grid;grid-template-columns:64px minmax(0,1fr);gap:12px;padding:12px 14px;border-bottom:1px solid var(--line);font-size:14px}
 .rules li:last-child{border-bottom:0}
-.rules b{display:block;font-weight:600;margin-bottom:2px}
+.rules li>div>b{display:block;font-weight:600;margin-bottom:4px}
+.rules li>.chip{align-self:start;justify-self:start}
+.rules span.d{display:block}
+.rules span.d b{font-weight:600;color:var(--fg)}
+.rules .eg{display:block;margin-top:6px;color:var(--muted)}
+.rules .eg i{font-style:normal;font-weight:600;color:var(--fg)}
 .rules span.d{color:var(--muted)}
 /* levels */
 .levels{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
@@ -128,7 +133,8 @@ td .sub{display:block;color:var(--muted);font-size:12.5px;margin-top:2px}
 .filter input:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
 .cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px 16px;min-width:0}
-.card h3{margin-bottom:6px;display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}
+.card h3{margin-bottom:6px;display:flex;gap:8px;align-items:baseline}
+.card h3 .chip{flex:none}.card h3 span:last-child{min-width:0}
 .card ul{margin:0;padding-left:17px;font-size:14px}
 .card li+li{margin-top:3px}
 /* matrix */
@@ -139,9 +145,10 @@ th.h1{color:var(--l1)} th.h2{color:var(--l2)} th.h3{color:var(--l3)}
 .mx{min-width:760px;table-layout:fixed}
 .mx th:first-child,.mx td:first-child{width:150px}
 .mx ul{margin:0;padding:0;list-style:none;display:grid;gap:5px}
-.mx li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px;align-items:baseline;line-height:1.4}
-.mx li .if{font-size:12px;font-weight:600;color:var(--muted);white-space:nowrap}
-.mx li .if::after{content:" →"}
+.mx ul{gap:8px}
+.mx li{display:grid;gap:1px;line-height:1.4}
+.mx li .if{font-size:11.5px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.03em}
+
 .mx .same{color:var(--muted);font-style:italic}
 /* finder */
 .flow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:16px;font-size:13px}
@@ -182,6 +189,43 @@ table.terms td.ex{color:var(--muted);font-style:italic;min-width:180px}
 .ex-box{margin:16px 0;background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:8px;padding:12px 16px;font-size:14px}
 .ex-box .tbl{margin:8px 0}
 .ex-box ul{margin:8px 0 0;padding-left:18px}
+
+.callout ul{margin:2px 0 0;padding-left:18px;display:grid;gap:4px}
+.ladder{margin:6px 0 0;padding-left:20px;display:grid;gap:2px}
+.ruler-wrap{margin:14px 0 6px;padding:8px 4px 0}
+.ruler{position:relative;height:122px;margin:0 22px}
+.r-arrow{position:absolute;top:0;height:28px;display:flex;align-items:center;gap:6px;font-weight:700;font-size:13px;white-space:nowrap}
+.r-arrow::before,.r-arrow::after{content:"";flex:1;height:2px;background:currentColor}
+.r-arrow .e{position:absolute;top:7px;font-size:12px;line-height:1}
+.r-arrow .e.l{left:-3px}.r-arrow .e.r{right:-3px}
+.r-arrow.cz{color:var(--cz)}.r-arrow.sz{color:var(--sz)}
+.r-arrow::before{margin-left:2px}.r-arrow::after{margin-right:2px}
+.r-bar{position:absolute;top:40px;left:0;right:0;height:34px;border-radius:6px;overflow:hidden;display:flex;border:1px solid var(--line)}
+.r-bar .z{height:100%;background-image:repeating-linear-gradient(90deg,color-mix(in srgb,var(--fg) 35%,transparent) 0 1px,transparent 1px 3.7%)}
+.r-bar .z.sz{background-color:var(--sz-bg)}.r-bar .z.cz{background-color:var(--cz-bg);flex:1}
+.r-cut{position:absolute;top:32px;height:50px;border-left:2px dashed var(--fg)}
+.r-cut span,.r-today span{position:absolute;top:-2px;left:6px;font-size:11px;white-space:nowrap;color:var(--muted)}
+.r-mark{position:absolute;top:46px;width:0}
+.r-mark::before{content:"";position:absolute;left:-6px;top:5px;width:12px;height:12px;border-radius:50%;border:2px solid var(--surface);background:var(--cf)}
+.r-lab{position:absolute;top:36px;transform:translateX(-50%);text-align:center;font-size:11.5px;line-height:1.3;white-space:nowrap}
+.r-lab b{display:block;font-size:12px}
+.r-lab .d{color:var(--muted)}
+.r-legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:12.5px;color:var(--muted);margin:0 22px}
+@media (max-width:640px){.ruler{height:112px;margin:0 14px}.r-lab{font-size:10.5px}.r-lab .amt{display:none}.r-arrow{font-size:11.5px}.r-cut span{display:none}
+ table.terms thead{display:none} table.terms tr{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 10px;padding:10px 12px;border-bottom:1px solid var(--line)}
+ table.terms td{display:block;padding:0;border:0} table.terms td:first-child{grid-row:span 2}
+ table.terms td.ex{min-width:0} table.terms td.ex::before{content:"Example: ";font-style:normal;font-weight:600;color:var(--fg)}}
+.tpl{display:grid;gap:8px}
+.tpl details{background:var(--surface);border:1px solid var(--line);border-radius:10px}
+.tpl summary{cursor:pointer;padding:12px 16px;font-weight:600;font-size:14.5px;list-style:none;display:flex;gap:10px;align-items:center}
+.tpl summary::-webkit-details-marker{display:none}
+.tpl summary::before{content:"+";font-family:var(--f-code);color:var(--muted);width:12px}
+.tpl details[open] summary::before{content:"–"}
+.tpl .when{font-weight:400;color:var(--muted);font-size:13px}
+.tpl .body{padding:0 16px 14px 38px;display:grid;gap:8px}
+.tpl .txt{white-space:pre-wrap;background:var(--sunk);border-radius:8px;padding:12px 14px;font-size:14px;line-height:1.55}
+.tpl .note{font-size:13px;color:var(--muted)}
+.tpl .copy{justify-self:start}
 </style>
 <style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}[hidden]{display:none!important}img{max-width:100%}</style>
 </head>
@@ -191,7 +235,7 @@ table.terms td.ex{color:var(--muted);font-style:italic;min-width:180px}
   <div class="wrap">
     <div class="brandmark">VIP Membership Playbook</div>
     <nav class="sections" aria-label="Sections">
-      <a href="#brands">Brands</a><a href="#terms">Terms</a><a href="#rules">Ground Rules</a><a href="#levels">Levels</a><a href="#scenarios">Scenarios</a><a href="#matrix">Matrix</a><a href="#finder">Path Finder</a><a href="#faqs">FAQs</a>
+      <a href="#brands">Brands</a><a href="#terms">Terms</a><a href="#rules">Ground Rules</a><a href="#levels">Levels</a><a href="#scenarios">Scenarios</a><a href="#matrix">Matrix</a><a href="#finder">Path Finder</a><a href="#templates">Templates</a><a href="#faqs">FAQs</a>
     </nav>
   </div>
 </header>
@@ -236,7 +280,7 @@ table.terms td.ex{color:var(--muted);font-style:italic;min-width:180px}
     <div class="tbl"><table class="terms">
       <thead><tr><th>Code</th><th>What it means</th><th>Example</th></tr></thead>
       <tbody>
-        <tr><td><span class="chip cz">CZ</span></td><td><b>Critical Zone.</b> A VIP charge processed 0–120 days ago. The customer can still dispute it with the bank. If they want a refund, <b>refund every CZ charge</b>, mentioned or not (GR-1).</td><td class="ex">Today is Dec 4. A charge from Aug 10 is 116 days old: CZ.</td></tr>
+        <tr><td><span class="chip cz">CZ</span></td><td><b>Critical Zone.</b> A VIP charge processed 0–120 days ago. The customer can still dispute it with the bank. Once they decline the SRO and ask to cancel, <b>refund every CZ charge</b>, mentioned or not (GR-1).</td><td class="ex">Today is Dec 4. A charge from Aug 10 is 116 days old: CZ.</td></tr>
         <tr><td><span class="chip sz">SZ</span></td><td><b>Safe Zone.</b> A VIP charge processed 121+ days ago. No longer disputable. <b>Never bring it up</b>; only discuss it if the customer does (GR-2).</td><td class="ex">A charge from Jul 13 is 144 days old: SZ. "I've been charged since July" means they mentioned it.</td></tr>
         <tr><td><span class="chip">UNC</span></td><td><b>Unclear.</b> The customer says "all of them" or "for months" and you can't tell which older charges they mean.</td><td class="ex">"You've been charging me forever." → ask: "Since when have you been seeing these charges?"</td></tr>
       </tbody>
@@ -244,23 +288,27 @@ table.terms td.ex{color:var(--muted);font-style:italic;min-width:180px}
 
     <div class="ex-box">
       <b>Worked example: 7 VIP charges, customer writes on Dec 4</b>
-      <div class="tbl"><table>
-        <thead><tr><th>Charge</th><th>Date</th><th class="num">Days ago</th><th>Zone</th></tr></thead>
-        <tbody>
-          <tr><td>1</td><td>Jun 15</td><td class="num">172</td><td><span class="chip sz">SZ</span></td></tr>
-          <tr><td>2</td><td>Jul 13</td><td class="num">144</td><td><span class="chip sz">SZ</span></td></tr>
-          <tr><td>3</td><td>Aug 10</td><td class="num">116</td><td><span class="chip cz">CZ</span></td></tr>
-          <tr><td>4</td><td>Sep 7</td><td class="num">88</td><td><span class="chip cz">CZ</span></td></tr>
-          <tr><td>5</td><td>Oct 5</td><td class="num">60</td><td><span class="chip cz">CZ</span></td></tr>
-          <tr><td>6</td><td>Nov 2</td><td class="num">32</td><td><span class="chip cz">CZ</span></td></tr>
-          <tr><td>7</td><td>Nov 30</td><td class="num">4</td><td><span class="chip cz">CZ</span></td></tr>
-        </tbody>
-      </table></div>
+      <div class="ruler-wrap" role="img" aria-label="Timeline: charges 1 and 2 are older than 120 days (Safe Zone); charges 3 to 7 fall in the last 120 days (Critical Zone).">
+        <div class="ruler">
+          <div class="r-arrow sz" style="left:0;width:35.5%"><span class="e l">◀</span>Safe Zone<span class="e r">▶</span></div>
+          <div class="r-arrow cz" style="left:35.5%;right:0"><span class="e l">◀</span>Last 120 days · Critical Zone<span class="e r">▶</span></div>
+          <div class="r-bar"><div class="z sz" style="width:35.5%"></div><div class="z cz"></div></div>
+          <div class="r-cut" style="left:35.5%"></div>
+          <div class="r-mark sz" style="left:7.5%"><div class="r-lab"><b>1</b><span class="d">Jun 15</span><br><span class="amt">$49.99</span></div></div>
+          <div class="r-mark sz" style="left:22.6%"><div class="r-lab"><b>2</b><span class="d">Jul 13</span><br><span class="amt">$49.99</span></div></div>
+          <div class="r-mark cz" style="left:37.6%"><div class="r-lab"><b>3</b><span class="d">Aug 10</span><br><span class="amt">$49.99</span></div></div>
+          <div class="r-mark cz" style="left:52.7%"><div class="r-lab"><b>4</b><span class="d">Sep 7</span><br><span class="amt">$49.99</span></div></div>
+          <div class="r-mark cz" style="left:67.7%"><div class="r-lab"><b>5</b><span class="d">Oct 5</span><br><span class="amt">$49.99</span></div></div>
+          <div class="r-mark cz" style="left:82.8%"><div class="r-lab"><b>6</b><span class="d">Nov 2</span><br><span class="amt">$49.99</span></div></div>
+          <div class="r-mark cz" style="left:97.8%"><div class="r-lab"><b>7</b><span class="d">Nov 30</span><br><span class="amt">$49.99</span></div></div>
+        </div>
+        <div class="r-legend"><span>Order Jun 1 · 14-day trial · charged every 28 days</span><span>Dashed line = Aug 6, 120 days before today (Dec 4)</span></div>
+      </div>
       <ul>
         <li>The customer (L1) asks about the Nov 30 charge and wants a refund. Explain (VVR) and offer the SRO.</li>
         <li>They decline: cancel and refund <b>charges 3 to 7</b>, all five CZ charges ($249.95), not just Nov 30 (GR-1).</li>
         <li>Charges 1 and 2 are SZ. Don't mention them (GR-2).</li>
-        <li>Only if they write "I've been charged since June": offer the RSO on charges 1 and 2 (50% = $49.99, or 3 items / store credit per charge), then 65%, then a full refund if they still insist.</li>
+        <li>Only if they write "I've been charged since June": offer the RSO on charges 1 and 2: 50% ($49.99) or 3 items / store credit per charge, then 65% ($64.99), then a full refund ($99.98) if they still insist.</li>
         <li>Watch charge 3: Aug 10 is 116 days ago, so it's still CZ. Count each charge; don't guess from the month.</li>
       </ul>
     </div>
@@ -271,7 +319,7 @@ table.terms td.ex{color:var(--muted);font-style:italic;min-width:180px}
       <tbody>
         <tr><td><span class="chip">VVR</span></td><td><b>VIP Value Recap.</b> Explain what VIP is and what they get: member pricing, free shipping, early access. No discount. Always before any offer (GR-4).</td><td class="ex">"As a VIP member you get member-only pricing, free shipping and early access to new products and sales."</td></tr>
         <tr><td><span class="chip acc">SRO</span></td><td><b>Subscription Retention Offer.</b> Keep the membership at 65% off: $13.99 instead of $39.99 (MA), $17.50 instead of $49.99 (all others), every 28 days. Once, L1 only.</td><td class="ex">"I can keep your membership at $17.50 every 28 days instead of $49.99, with all the benefits."</td></tr>
-        <tr><td><span class="chip sz">RSO</span></td><td><b>Revenue Saving Offer.</b> For SZ charges the customer mentioned, in steps:<br>① 50% refund, or 3 items / store credit per charge<br>② 65% refund<br>③ Full refund if they still insist, or turn L2 / L3<br><b>California and Gift-Giver start at ②, 65%.</b></td><td class="ex">Two SZ charges of $49.99: ① $49.99 back (50%) or 6 items · ② $64.99 (65%) · ③ $99.98</td></tr>
+        <tr><td><span class="chip sz">RSO</span></td><td><b>Revenue Saving Offer.</b> For SZ charges the customer mentioned, in steps:<ol class="ladder"><li>50% refund, or 3 items / store credit per charge</li><li>65% refund (supervisor wording, Template 6)</li><li>Full refund if they still insist, or turn L2 / L3</li></ol>California and Gift-Giver start at step 2, 65% (GR-6).</td><td class="ex">Two SZ charges of $49.99: ① $49.99 back (50%) or 6 items · ② $64.99 (65%) · ③ $99.98</td></tr>
       </tbody>
     </table></div>
 
@@ -279,8 +327,8 @@ table.terms td.ex{color:var(--muted);font-style:italic;min-width:180px}
     <div class="tbl"><table class="terms">
       <thead><tr><th>Code</th><th>What it means</th><th>Example</th></tr></thead>
       <tbody>
-        <tr><td><span class="chip">CI</span></td><td><b>Charge inquiry.</b> Only asks what the charge is.</td><td class="ex">"What is this $39.99 from Mamafique?"</td></tr>
-        <tr><td><span class="chip">CO</span></td><td><b>Cancel only.</b> Wants it stopped, no refund asked.</td><td class="ex">"Please cancel this, I don't want it."</td></tr>
+        <tr><td><span class="chip">CI</span></td><td><b>Charge inquiry.</b> Only asks what the charge is. Explain + SRO. If they don't ask to cancel, nothing changes.</td><td class="ex">"What is this $39.99 from Mamafique?"</td></tr>
+        <tr><td><span class="chip">CO</span></td><td><b>Cancel only.</b> Wants it stopped, no refund asked. We still refund every CZ charge and tell them (GR-1).</td><td class="ex">"Please cancel this, I don't want it." → cancel + refund CZ: "I can also see you've been charged $99.98 since October, so I've processed a refund for you."</td></tr>
         <tr><td><span class="chip">CR</span></td><td><b>Cancel + refund.</b> Wants it stopped and money back.</td><td class="ex">"Cancel it and refund me."</td></tr>
       </tbody>
     </table></div>
@@ -290,7 +338,7 @@ table.terms td.ex{color:var(--muted);font-style:italic;min-width:180px}
       <thead><tr><th>Code</th><th>What it means</th><th>Example</th></tr></thead>
       <tbody>
         <tr><td><span class="chip ty">STD</span></td><td><b>Standard.</b> None of the others apply. Includes customers who meant to buy only once.</td><td class="ex">Ordered one bottle for themselves, now sees VIP charges.</td></tr>
-        <tr><td><span class="chip ty">CA</span></td><td><b>California.</b> Shipping or billing address in California. Same path as Standard, but the RSO starts at 65%.</td><td class="ex">Shipping address: Los Angeles, CA.</td></tr>
+        <tr><td><span class="chip ty">CA</span></td><td><b>California.</b> Shipping or billing address in California. Same path as Standard, but the RSO starts at 65% (GR-6).</td><td class="ex">Shipping address: Los Angeles, CA.</td></tr>
         <tr><td><span class="chip ty">GG</span></td><td><b>Gift-Giver, Mamafique only.</b> Bought for someone else. Same as California. Cancel only → cancel right away with no SRO, and refund all CZ.</td><td class="ex">"I bought these leggings for my daughter, I'm not even pregnant."</td></tr>
         <tr><td><span class="chip ty">RNA</span></td><td><b>Retention not appropriate.</b> Order canceled or returned, product issue, medical reason, pregnancy loss, bereavement or family emergency. No SRO; be kind.</td><td class="ex">"I lost the baby, please stop charging me."</td></tr>
         <tr><td><span class="chip ty">DSC</span></td><td><b>Already discounted.</b> Already pays the 65%-off rate. No SRO (they have it); otherwise the standard path.</td><td class="ex">Reign shows the VIP rate at $17.50.</td></tr>
@@ -310,20 +358,23 @@ table.terms td.ex{color:var(--muted);font-style:italic;min-width:180px}
 
   <section id="rules">
     <h2><span class="n">03</span>Ground Rules</h2>
-    <p class="lede">Five rules, from most important to least. They apply to every VIP ticket on every brand, and match the phone team's rules. When you're unsure, come back to these.</p>
+    <p class="lede">Six rules, from most important to least. They apply to every VIP ticket on every brand, and match the phone team's rules. When you're unsure, come back to these.</p>
     <ol class="rules">
-      <li><span class="chip acc">GR-1</span><div><b>Critical Zone charges: offer once, then refund all of them.</b><span class="d">CZ charges (0–120 days) can still be disputed at the bank. Goal: the customer never needs to contact their bank. Offer the SRO once (L1). If they still want a refund, refund <b>every</b> CZ charge, including ones they didn't mention, and say which months and the total.<br><i>Example:</i> they ask about last week's $49.99. Reign shows three VIP charges in the last 120 days. SRO declined → refund all three ($149.97).</span></div></li>
-      <li><span class="chip acc">GR-2</span><div><b>Safe Zone charges: never bring them up.</b><span class="d">SZ charges (121+ days) can't be disputed anymore; these are the ones we try to save. Don't mention or hint at them. Only if the customer brings them up ("since March"), offer the RSO: ① 50% or 3 items / store credit per charge → ② 65% → ③ full refund if they still insist or turn L2 / L3. California and Gift-Giver start at 65%.<br><i>Example:</i> "I've been charged since March" → refund all CZ in full, then offer 50% on the March–July charges.</span></div></li>
-      <li><span class="chip acc">GR-3</span><div><b>High-Risk (L3): never push back, refund in full.</b><span class="d">No offers, no approval. Cancel and refund every CZ charge plus every SZ charge they mentioned, any age. Can't tell which older charges → refund every VIP charge.<br><i>Example:</i> "I'm calling my bank" → cancel and refund all CZ + the older charges they listed, in the same reply.</span></div></li>
-      <li><span class="chip acc">GR-4</span><div><b>Explain the VIP value, never argue, and reply as the membership's brand.</b><span class="d">Recap the benefits (VVR) before any offer. Never tell them "it was on the checkout page" or "you agreed to it"; it only pushes them to the bank. Reply from the membership's brand email, even if they wrote to another brand.<br><i>Example:</i> a Hemaris member writes to Hematos → reply from Hemaris.</span></div></li>
-      <li><span class="chip acc">GR-5</span><div><b>Submit every request in #cs-vip-requests before you reply.</b><span class="d">Every cancellation, refund, discount and store credit, on every ticket. Search the order number first; one thread per order. <b>A request that isn't submitted is a cancellation that never happens:</b> the customer is charged again, comes back angrier or goes to their bank, and we have to refund every charge since (VIP-MVC). Once submitted, confirm it to the customer right away: refunds reach their account in 3–5 business days.<br><i>Example:</i> you reply "I've cancelled your membership" but forget the Slack request → 28 days later they're charged $49.99 again and file a dispute.</span></div></li>
+      <li><span class="chip acc">GR-1</span><div><b>Critical Zone charges: offer once, then refund all of them.</b><span class="d">CZ charges (0–120 days) can still be disputed at the bank. Goal: the customer never needs to contact their bank. Offer the SRO once (L1). Once they decline and ask to cancel (cancel only or cancel + refund), or go silent, refund <b>every</b> CZ charge, including ones they didn't mention. Tell them the months and the total.<span class="eg"><i>Example:</i> they ask to cancel last week's $49.99. Reign shows three VIP charges in the last 120 days. SRO declined → cancel and refund all three ($149.97).</span></span></div></li>
+      <li><span class="chip acc">GR-2</span><div><b>Safe Zone charges: never bring them up.</b><span class="d">SZ charges (121+ days) can't be disputed anymore; these are the ones we try to save. Don't mention or hint at them. Only if the customer brings them up ("since March"), offer the RSO: 50% or 3 items / store credit per charge → 65% → full refund if they still insist or turn L2 / L3.<span class="eg"><i>Example:</i> "I've been charged since March" → refund all CZ in full, then offer 50% on the March–July charges.</span></span></div></li>
+      <li><span class="chip acc">GR-3</span><div><b>High-Risk (L3): never push back, refund in full.</b><span class="d">No offers, no approval. Cancel and refund every CZ charge plus every SZ charge they mentioned, any age. Can't tell which older charges → refund every VIP charge.<span class="eg"><i>Example:</i> "I'm calling my bank" → cancel and refund all CZ + the older charges they listed, in the same reply.</span></span></div></li>
+      <li><span class="chip acc">GR-4</span><div><b>Explain the VIP value, never argue, and reply as the membership's brand.</b><span class="d">Recap the benefits (VVR) before any offer. Never tell them "it was on the checkout page" or "you agreed to it"; it only pushes them to the bank. Reply from the membership's brand email, even if they wrote to another brand.<span class="eg"><i>Example:</i> a Hemaris member writes to Hematos → reply from Hemaris.</span></span></div></li>
+      <li><span class="chip acc">GR-5</span><div><b>Submit every request in #cs-vip-requests before you reply.</b><span class="d">Every cancellation, refund, discount and store credit, on every ticket. Search the order number first; one thread per order. <b>A request that isn't submitted is a cancellation that never happens:</b> the customer is charged again, comes back angrier or goes to their bank, and we have to refund every charge since (VIP-MVC). Once submitted, confirm it to the customer right away: refunds reach their account in 3–5 business days.<span class="eg"><i>Example:</i> you reply "I've cancelled your membership" but forget the Slack request → 28 days later they're charged $49.99 again and file a dispute.</span></span></div></li>
+      <li><span class="chip acc">GR-6</span><div><b>California and Gift-Giver: the RSO starts at 65%.</b><span class="d">Skip the 50% step for SZ charges. One offer at 65%; declined → refund those SZ charges in full. CZ charges follow GR-1 like everyone else.<span class="eg"><i>Example:</i> a California customer mentions two SZ charges of $49.99 → offer 65% ($64.99). Declined → refund $99.98.</span></span></div></li>
     </ol>
     <div class="callout">
-      <div><b>Also remember</b></div>
-      <div>· <b>Reign is view-only for agents.</b> Luzel (<code>@processor</code>) processes cancellations, discounts, refunds and shipments from #cs-vip-requests. You can update the VIP email yourself.</div>
-      <div>· <b>After any offer:</b> snooze 1 day, send one follow-up, then do what they originally asked.</div>
-      <div>· <b>Never say a supervisor approved something</b> unless it was requested and granted.</div>
-      <div>· <b>Unsure, or the customer wants more than this page allows?</b> Ask for approval in the Slack Ask Help workflow with your path code. Steve approves.</div>
+      <b>Also remember</b>
+      <ul>
+        <li><b>Reign is view-only for agents.</b> Luzel (<code>@processor</code>) processes cancellations, discounts, refunds and shipments from #cs-vip-requests. You can update the VIP email yourself.</li>
+        <li><b>After any offer:</b> snooze 1 day, send one follow-up (Template 9), then do what they originally asked.</li>
+        <li><b>Never say a supervisor approved something</b> unless it was granted. The one exception is the 65% RSO step: it's approved in advance, so use the Template 6 wording.</li>
+        <li><b>Unsure, or the customer wants more than this page allows?</b> Ask for approval in the Slack Ask Help workflow with your path code. Steve approves.</li>
+      </ul>
     </div>
   </section>
 
@@ -336,7 +387,7 @@ table.terms td.ex{color:var(--muted);font-style:italic;min-width:180px}
         <div class="body">
           <div><div class="k">Sounds like</div><p class="quote">"What is this charge?" · "Is this a scam?" · "I never signed up for this."</p></div>
           <div><div class="k">Signs</div><ul><li>Polite or neutral tone</li><li>Doesn't know what VIP is</li><li>Asks a question</li></ul></div>
-          <div><div class="k">You do</div><ul><li>Explain the charge (VVR)</li><li>Offer the SRO once</li><li>Declined → cancel; refund all CZ if they want a refund</li><li>SZ mentioned → RSO steps</li></ul></div>
+          <div><div class="k">You do</div><ul><li>Explain the charge (VVR)</li><li>Offer the SRO once</li><li>Declined → cancel and refund all CZ (cancel only too)</li><li>SZ mentioned → RSO steps</li></ul></div>
         </div>
       </article>
       <article class="level lv2">
@@ -376,19 +427,19 @@ table.terms td.ex{color:var(--muted);font-style:italic;min-width:180px}
       <thead><tr><th>Customer type</th><th class="h1">L1 · Calm</th><th class="h2">L2 · Upset</th><th class="h3">L3 · High-Risk</th></tr></thead>
       <tbody>
         <tr><td><span class="chip ty">STD</span><span class="sub">Standard</span></td>
-          <td class="c1"><ul><li><span class="if">First</span><span>VVR + SRO</span></li><li><span class="if">Cancel only</span><span>Cancel, no refund</span></li><li><span class="if">Refund</span><span>All CZ in full</span></li><li><span class="if">SZ mentioned</span><span>RSO 50% / items → 65% → full</span></li></ul></td>
-          <td class="c2"><ul><li><span class="if">First</span><span>VVR, no SRO</span></li><li><span class="if">Refund</span><span>All CZ in full</span></li><li><span class="if">SZ mentioned</span><span>RSO 50% / items → 65% → full</span></li></ul></td>
+          <td class="c1"><ul><li><span class="if">First</span><span>VVR + SRO</span></li><li><span class="if">Cancel or refund</span><span>Cancel + all CZ in full</span></li><li><span class="if">SZ mentioned</span><span>RSO 50% / items → 65% → full</span></li></ul></td>
+          <td class="c2"><ul><li><span class="if">First</span><span>VVR, no SRO</span></li><li><span class="if">Cancel or refund</span><span>Cancel + all CZ in full</span></li><li><span class="if">SZ mentioned</span><span>RSO 50% / items → 65% → full</span></li></ul></td>
           <td class="c3"><ul><li><span class="if">Refund</span><span>All CZ + mentioned SZ, any age</span></li><li><span class="if">Unclear</span><span>All VIP charges</span></li><li><span class="if">Offers</span><span>None, no approval</span></li></ul></td></tr>
         <tr><td><span class="chip ty">CA</span> <span class="chip ty">GG</span><span class="sub">California · Gift-Giver (MA)</span></td>
-          <td class="c1"><ul><li><span class="if">First</span><span>VVR + SRO</span></li><li><span class="if">Refund</span><span>All CZ in full</span></li><li><span class="if">SZ mentioned</span><span>RSO 65% → full</span></li><li><span class="if">GG cancel only</span><span>Cancel now, no SRO, refund all CZ</span></li></ul></td>
-          <td class="c2"><ul><li><span class="if">First</span><span>VVR, no SRO</span></li><li><span class="if">Refund</span><span>All CZ in full</span></li><li><span class="if">SZ mentioned</span><span>RSO 65% → full</span></li></ul></td>
+          <td class="c1"><ul><li><span class="if">First</span><span>VVR + SRO</span></li><li><span class="if">Cancel or refund</span><span>Cancel + all CZ in full</span></li><li><span class="if">SZ mentioned</span><span>RSO 65% → full</span></li><li><span class="if">GG cancel only</span><span>Cancel now, no SRO, refund all CZ</span></li></ul></td>
+          <td class="c2"><ul><li><span class="if">First</span><span>VVR, no SRO</span></li><li><span class="if">Cancel or refund</span><span>Cancel + all CZ in full</span></li><li><span class="if">SZ mentioned</span><span>RSO 65% → full</span></li></ul></td>
           <td class="c3"><span class="same">Same as STD L3</span></td></tr>
         <tr><td><span class="chip ty">RNA</span><span class="sub">Retention not appropriate: canceled/returned order, product issue, medical, pregnancy loss, bereavement</span></td>
-          <td class="c1"><ul><li><span class="if">First</span><span>Be kind, no SRO</span></li><li><span class="if">Refund</span><span>All CZ in full</span></li><li><span class="if">SZ mentioned</span><span>RSO 50% / items → 65% → full</span></li></ul></td>
+          <td class="c1"><ul><li><span class="if">First</span><span>Be kind, no SRO</span></li><li><span class="if">Cancel or refund</span><span>Cancel + all CZ in full</span></li><li><span class="if">SZ mentioned</span><span>RSO 50% / items → 65% → full</span></li></ul></td>
           <td class="c2"><ul><li><span class="if">Upset</span><span>Move to the next RSO step</span></li></ul></td>
           <td class="c3"><span class="same">Same as STD L3</span></td></tr>
         <tr><td><span class="chip ty">DSC</span><span class="sub">Already discounted</span></td>
-          <td class="c1"><ul><li><span class="if">First</span><span>VVR, no SRO (has the rate)</span></li><li><span class="if">Refund</span><span>All CZ in full</span></li><li><span class="if">SZ mentioned</span><span>RSO 50% / items → 65% → full</span></li></ul></td>
+          <td class="c1"><ul><li><span class="if">First</span><span>VVR, no SRO (has the rate)</span></li><li><span class="if">Cancel or refund</span><span>Cancel + all CZ in full</span></li><li><span class="if">SZ mentioned</span><span>RSO 50% / items → 65% → full</span></li></ul></td>
           <td class="c2"><span class="same">Same as STD L2</span></td>
           <td class="c3"><span class="same">Same as STD L3</span></td></tr>
       </tbody>
@@ -411,13 +462,91 @@ table.terms td.ex{color:var(--muted);font-style:italic;min-width:180px}
     </div>
   </section>
 
+  <section id="templates">
+    <h2><span class="n">08</span>Templates</h2>
+    <p class="lede">Starting points for the most common replies. Replace anything in [brackets] and adjust to the customer; keep the meaning the same.</p>
+    <div class="tpl">
+      <details><summary>Template 1: Explain the charge + SRO <span class="when">· L1, before any cancellation</span></summary><div class="body">
+        <div class="txt" id="tpl1">Hi [Name],
+
+Thank you for reaching out, and I&#x27;m sorry for any confusion about this charge.
+
+This is for your [Brand] VIP membership, which was included with your order on [date]. After the [14]-day free trial, it renews every 28 days. As a VIP member, you get member-only pricing on all our products, free shipping on your orders and early access to new products and sales.
+
+Since you&#x27;re already a member, I&#x27;d love to keep these benefits going for you at 65% off. Instead of $49.99, you&#x27;d pay just $17.50 every 28 days.
+
+Would you like me to keep your membership active at this rate?</div>
+        <div class="note">Mamafique: $13.99 instead of $39.99. Use the brand&#x27;s trial length (Brands section).</div>
+        <button class="btn copy" type="button" data-copy="tpl1">Copy</button>
+      </div></details>
+      <details><summary>Template 2: Cancel + refund all CZ <span class="when">· Customer declined the SRO (or L2), asked for a refund</span></summary><div class="body">
+        <div class="txt" id="tpl2">I completely understand. I&#x27;ve cancelled your VIP membership, so you won&#x27;t be charged again.
+
+I&#x27;ve also processed a full refund for your membership charges from [months]: [number] charges, $[total] in total. Depending on your bank, it should reach your account within 3–5 business days.</div>
+        <div class="note">Refund every CZ charge, mentioned or not (GR-1). Submit in #cs-vip-requests first (GR-5).</div>
+        <button class="btn copy" type="button" data-copy="tpl2">Copy</button>
+      </div></details>
+      <details><summary>Template 3: Cancel only + proactive CZ refund <span class="when">· Customer only asked to cancel, or went silent after the SRO</span></summary><div class="body">
+        <div class="txt" id="tpl3">As requested, I&#x27;ve cancelled your VIP membership, so you won&#x27;t be charged again.
+
+I can also see you&#x27;ve been charged $[total] for the membership since [month], so I&#x27;ve gone ahead and processed a refund for you. It should reach your account within 3–5 business days, depending on your bank.</div>
+        <div class="note">Tell them about the refund: it stops them from disputing a charge we already refunded.</div>
+        <button class="btn copy" type="button" data-copy="tpl3">Copy</button>
+      </div></details>
+      <details><summary>Template 4: L2 opener (upset customer) <span class="when">· Put this before Template 2 or 3</span></summary><div class="body">
+        <div class="txt" id="tpl4">I&#x27;m really sorry for the frustration this has caused. I completely understand how upsetting it is to see a charge you didn&#x27;t expect, and I want to make this right for you.</div>
+        <div class="note">No SRO at L2. Go straight to the refund.</div>
+        <button class="btn copy" type="button" data-copy="tpl4">Copy</button>
+      </div></details>
+      <details><summary>Template 5: RSO step 1: 50% or products <span class="when">· Customer brought up SZ charges (121+ days). Not for CA / GG.</span></summary><div class="body">
+        <div class="txt" id="tpl5">I&#x27;ve also looked into the earlier charges from [months]. Since your membership benefits (member pricing, free shipping and early access) were active and available to you during that time, I&#x27;m unable to refund those in full.
+
+What I can do is refund 50% of those charges, $[amount], or send you [3] items per charge from our store instead. Please let me know which you&#x27;d prefer.</div>
+        <div class="note">Send it in the same reply as the CZ refund (Template 2). Store credit is only noted, never processed in Reign.</div>
+        <button class="btn copy" type="button" data-copy="tpl5">Copy</button>
+      </div></details>
+      <details><summary>Template 6: RSO step 2: 65% (supervisor wording) <span class="when">· Customer declined step 1 or got upset. California / Gift-Giver: first and only offer.</span></summary><div class="body">
+        <div class="txt" id="tpl6">I completely understand, and I&#x27;m sorry I couldn&#x27;t do more at first. I&#x27;m unable to process a full refund for the charges from [months], since the membership benefits were active during that time.
+
+However, I spoke with my supervisor about your case, and I was able to get approval for a 65% refund of those charges, $[amount]. Would you like me to go ahead with this?</div>
+        <div class="note">The 65% step is approved in advance, so this wording is allowed. CA / GG: drop &quot;I couldn&#x27;t do more at first&quot;.</div>
+        <button class="btn copy" type="button" data-copy="tpl6">Copy</button>
+      </div></details>
+      <details><summary>Template 7: RSO step 3: full refund <span class="when">· Still insists after 65%, or turns L2 / L3</span></summary><div class="body">
+        <div class="txt" id="tpl7">I understand, and I don&#x27;t want you to have to worry about this any further. I&#x27;ve processed a full refund of $[amount] for the charges from [months]. It should reach your account within 3–5 business days, depending on your bank.</div>
+        
+        <button class="btn copy" type="button" data-copy="tpl7">Copy</button>
+      </div></details>
+      <details><summary>Template 8: L3: full refund, no offers <span class="when">· Bank, dispute, BBB, lawyer, reviews</span></summary><div class="body">
+        <div class="txt" id="tpl8">I&#x27;m sorry for the frustration this has caused, and I want to resolve this for you right away.
+
+I&#x27;ve cancelled your VIP membership, so there won&#x27;t be any further charges, and I&#x27;ve processed a full refund of $[total] for [number] charges. It should reach your account within 3–5 business days, depending on your bank.
+
+Since the refund is already on its way, there&#x27;s no need to take any further steps.</div>
+        <div class="note">All CZ + every SZ they mentioned; unclear → all VIP charges (GR-3).</div>
+        <button class="btn copy" type="button" data-copy="tpl8">Copy</button>
+      </div></details>
+      <details><summary>Template 9: Follow-up after an offer <span class="when">· 1 day after the SRO or an RSO step, no reply yet</span></summary><div class="body">
+        <div class="txt" id="tpl9">Hi [Name],
+
+I just wanted to follow up on my last message. Would you like me to [keep your membership at $17.50 every 28 days / go ahead with the refund of $[amount]]?
+
+Just reply to this email and I&#x27;ll take care of it right away.</div>
+        <div class="note">Still silent after this: SRO → cancel + refund all CZ (Template 3). RSO → close, no refund on SZ.</div>
+        <button class="btn copy" type="button" data-copy="tpl9">Copy</button>
+      </div></details>
+    </div>
+  </section>
+
   <section id="faqs">
-    <h2><span class="n">08</span>FAQs</h2>
+    <h2><span class="n">09</span>FAQs</h2>
     <p class="lede">The questions agents ask most. Open one to read the answer.</p>
     <div class="faq-tools"><button class="btn" type="button" id="faq-open">Open all</button><button class="btn" type="button" id="faq-close">Close all</button></div>
     <div class="faq">
-      <details id="faq-templates" class="todo"><summary>Templates: being updated by Christian</summary><div class="a">
-        <p>The old Notion templates are being rebuilt into one shared set for all brands. Until then, when you use an old template: offer 65% (not 60%), never claim an approval that didn't happen, and don't use the old "Escalation" wording.</p></div></details>
+      <details id="faq-cancel-cz"><summary>Cancel only, or the customer went silent: do I still refund CZ?</summary><div class="a">
+        <p><b>Yes.</b> Cancel and refund every CZ charge, if there are any, even though they only asked to cancel or stopped replying. Those charges can still be disputed, and a refund now is cheaper than a chargeback later.</p>
+        <p>Tell them in the reply (Template 3): <i>"I can also see you've been charged $[total] since [month], so I've processed a refund for you."</i> If they know it's coming, they won't dispute it.</p>
+        <p>SZ charges are never refunded on silence (GR-2).</p></div></details>
       <details id="faq-sro-rso"><summary>What's the difference between the SRO and the RSO?</summary><div class="a">
         <p><span class="chip acc">SRO</span> keeps an <b>active membership</b>: 65% off the rate going forward. Offered once, L1 only.</p>
         <p><span class="chip sz">RSO</span> saves part of the money on <b>SZ charges the customer mentioned</b>: ① 50% refund or 3 items / store credit per charge → ② 65% refund → ③ full refund if they still insist or turn L2 / L3. California and Gift-Giver start at 65%.</p>
@@ -446,11 +575,11 @@ table.terms td.ex{color:var(--muted);font-style:italic;min-width:180px}
           <li>A customer who <b>meant to buy once</b>, on any brand, is <span class="chip ty">STD</span>: SRO first. (The old OTP type is gone.)</li>
         </ul></div></details>
       <details id="faq-ca"><summary>Why does California get a lighter path?</summary><div class="a">
-        <p>Most BBB complaints and bank disputes come from California customers. CZ charges are handled like Standard (refunded in full). For SZ charges they mention, there is <b>one offer only: 65%</b>. Declined → refund those SZ charges in full. L3 → L3 rule.</p></div></details>
+        <p>Most BBB complaints and bank disputes come from California customers. CZ charges are handled like Standard (refunded in full). For SZ charges they mention, there is <b>one offer only: 65%</b> (GR-6, Template 6). Declined → refund those SZ charges in full. L3 → L3 rule.</p></div></details>
       <details id="faq-mix"><summary>Which charges do I refund?</summary><div class="a">
-        <ul><li><span class="chip cz">CZ</span> (0–120 days): <b>all of them</b>, mentioned or not, once the SRO is declined (or straight away at L2). Name the months and total in your reply.</li><li><span class="chip sz">SZ</span> (121+ days): only if the customer mentions them. RSO steps, then full.</li><li><span class="chip">UNC</span>: they say "all of them" or "for months". Ask since when, then follow SZ.</li><li><span class="chip l3">L3</span>: all CZ + every SZ mentioned; unclear → every VIP charge.</li></ul></div></details>
+        <ul><li><span class="chip cz">CZ</span> (0–120 days): <b>all of them</b>, mentioned or not, once they decline the SRO and ask to cancel, or go silent (straight away at L2). Name the months and total in your reply.</li><li><span class="chip sz">SZ</span> (121+ days): only if the customer mentions them. RSO steps, then full.</li><li><span class="chip">UNC</span>: they say "all of them" or "for months". Ask since when, then follow SZ.</li><li><span class="chip l3">L3</span>: all CZ + every SZ mentioned; unclear → every VIP charge.</li></ul></div></details>
       <details id="faq-silent"><summary>The customer went silent after an offer. What do I refund?</summary><div class="a">
-        <p>Do what they originally asked. Silent after the <b>SRO</b> on a cancel + refund request → cancel and refund <b>every CZ charge</b>. Silent after the <b>RSO</b> → no refund on the SZ charges. If they come back later, continue from the step you were on.</p></div></details>
+        <p>Do what they originally asked. Silent after the <b>SRO</b> on a cancel request (cancel only or cancel + refund) → cancel and refund <b>every CZ charge</b>, and say so (Template 3). Silent after the <b>RSO</b> → no refund on the SZ charges. If they come back later, continue from the step you were on.</p></div></details>
       <details id="faq-confirm"><summary>When do I confirm a refund or cancellation to the customer?</summary><div class="a">
         <p>Right after you submit it in #cs-vip-requests (GR-5), never before. Tell them it's being processed and that refunds reach their account in 3–5 business days, depending on the bank. The processor handles requests within 24 hours.</p></div></details>
       <details id="faq-dsc"><summary>An already-discounted member asks for a refund. What now?</summary><div class="a">
@@ -506,7 +635,7 @@ table.terms td.ex{color:var(--muted);font-style:italic;min-width:180px}
     if(br) h += `<div class="br">${br.map(([a,b])=>`<div><b>${a}</b><span>${b}</span></div>`).join('')}</div>`;
     return h + '</div></li>';
   }
-  const confirmRefund = () => step('Confirm in one reply', 'Once the request is submitted: membership canceled, refund being processed (months and total), and it reaches their account in 3–5 business days (GR-5).');
+  const confirmRefund = () => step('Confirm in one reply (Template 2)', 'Once the request is submitted: membership canceled, refund being processed (months and total), and it reaches their account in 3–5 business days (GR-5).');
   const confirmCancel = () => step('Confirm the cancellation', 'Once the request is submitted: membership canceled, no further charges (GR-5).');
   const RSO = chip('RSO','sz'), SRO = chip('SRO','acc');
 
@@ -518,8 +647,8 @@ table.terms td.ex{color:var(--muted);font-style:italic;min-width:180px}
  const sroOK = L==='L1' && (type==='STD'||ca);
  const czStep = () => step('Cancel and refund every CZ charge in full', 'All VIP charges from the last 120 days, mentioned or not (GR-1). Name the months and the total in your reply.');
  const ladder = () => ca
- ? step(`Offer the ${RSO} on the SZ charges they mentioned: start at 65%`, (type==='CA'?'California':'Gift-Giver')+': skip the 50% step. Recap the benefits they had (VVR) first: they were active when these were billed.', [['Accepts','Request it. Close.'],['Still insists, or turns L2 / L3','Refund those SZ charges in full.'],['Silent','Close. No refund on SZ.']])
- : step(`Offer the ${RSO} on the SZ charges they mentioned`, 'Recap the benefits they had (VVR) first: they were active when these were billed. ① 50% refund, or 3 items / store credit per charge.', [['Accepts','Request it. Close.'],['Declines or gets upset','② Offer 65%.'],['Still insists after 65%, or L2 / L3','③ Refund those SZ charges in full.'],['Silent','Close. No refund on SZ.']]);
+ ? step(`Offer the ${RSO} on the SZ charges they mentioned: start at 65%`, (type==='CA'?'California':'Gift-Giver')+': skip the 50% step (GR-6). Use Template 6.', [['Accepts','Request it. Close.'],['Declines, or turns L2 / L3','Refund those SZ charges in full (Template 7).'],['Silent','Close. No refund on SZ.']])
+ : step(`Offer the ${RSO} on the SZ charges they mentioned`, 'Step 1: 50% refund, or 3 items / store credit per charge (Template 5).', [['Accepts','Request it. Close.'],['Declines or gets upset','Step 2: offer 65% (Template 6).'],['Still insists after 65%, or L2 / L3','Step 3: refund those SZ charges in full (Template 7).'],['Silent','Close. No refund on SZ.']]);
  const submit = () => step('Submit it in #cs-vip-requests before you reply (GR-5)', 'Search the order number first; one thread per order. Not submitted = the membership keeps charging (VIP-MVC).');
  if(L==='L3'){
  notes.push(['n3','L3: no offers and no approval needed (GR-3).']);
@@ -534,26 +663,26 @@ table.terms td.ex{color:var(--muted);font-style:italic;min-width:180px}
  if(type==='DSC') notes.push(['na','Already discounted: no SRO (they have the rate). Otherwise the standard path.']);
  if(ca) notes.push(['na',(type==='CA'?'California':'Gift-Giver')+': the RSO starts at 65%.']);
  if(type==='GG' && req==='CO' && L==='L1'){
- steps.push(step('Cancel right away and refund every CZ charge in full', 'Gift-Giver asking to cancel only: no SRO. Refund all VIP charges from the last 120 days (GR-1). SZ charges only if they mention them: start the RSO at 65%.'));
+ steps.push(step('Cancel right away and refund every CZ charge in full', 'Gift-Giver asking to cancel only: no SRO. Refund all VIP charges from the last 120 days (GR-1).'));
  steps.push(submit());
- steps.push(confirmRefund());
+ steps.push(step('Confirm in one reply (Template 3)', 'Membership canceled + the CZ refund, months and total, 3–5 business days.'));
  return {L, notes, steps, offer, status:'Close the ticket.'};
  }
  steps.push(step(type==='RNA' ? 'Acknowledge their situation and explain the charge' : 'Explain the charge and the VIP value (VVR)', type==='RNA' ? 'Briefly and kindly. No discount pitch.' : L==='L2' ? 'Acknowledge their frustration first. No discount pitch.' : 'Member pricing, free shipping, early access. Never argue (GR-4).'));
  if(sroOK){
  offer = true;
- steps.push(step(`Offer the ${SRO} once`, '65% off to keep VIP.', [
+ steps.push(step(`Offer the ${SRO} once`, '65% off to keep VIP (Template 1).', [
  ['Accepts','Submit the discount. Close.'],['Declines','Go to the next step.'],
- ['Silent', req==='CR' ? 'After the follow-up, cancel and refund every CZ charge.' : req==='CO' ? 'After the follow-up, cancel.' : 'Close. The offer stays open.']]));
+ ['Silent', req==='CI' ? 'Close. The offer stays open.' : 'After the follow-up, cancel and refund every CZ charge (Template 3).']]));
  }
  if(req==='CI'){
  steps.push(step(sroOK ? 'Declined and no cancellation asked' : 'Answer the inquiry', 'Membership stays active. Asks to cancel → Cancel only. Asks for a refund → Cancel + refund.'));
  return {L, notes, steps, offer, status: offer ? '' : 'Close the ticket.'};
  }
  if(req==='CO'){
- steps.push(step('Cancel', 'No refund. If they later ask for one, follow Cancel + refund.'));
+ steps.push(step('Cancel and refund every CZ charge', 'Even though they only asked to cancel (GR-1). No CZ charges → just cancel. SZ charges: never on cancel only.'));
  steps.push(submit());
- steps.push(confirmCancel());
+ steps.push(step('Confirm in one reply (Template 3)', 'Membership canceled, and: "I can also see you\'ve been charged $[total] since [month], so I\'ve processed a refund for you." 3–5 business days.'));
  return {L, notes, steps, offer, status: offer ? '' : 'Close the ticket.'};
  }
  steps.push(czStep());
@@ -608,6 +737,7 @@ table.terms td.ex{color:var(--muted);font-style:italic;min-width:180px}
   document.getElementById('faq-close').addEventListener('click',()=>document.querySelectorAll('.faq details').forEach(d=>d.open=false));
 
   build(); render(); renderCards('');
+ document.querySelectorAll('.tpl .copy').forEach(b=>b.addEventListener('click',()=>{ const t=document.getElementById(b.dataset.copy).textContent; const done=()=>{ b.textContent='Copied'; setTimeout(()=>b.textContent='Copy',1500); }; try{ navigator.clipboard.writeText(t).then(done,()=>{}); }catch(e){} }));
 })();
 </script>
 </body>
